@@ -92,7 +92,7 @@ Origine di ciascuna in `docs/governance.md` §2.
 
 | WO | Issue | Oggetto | Stato |
 |---|---|---|---|
-| WO-M8.0 | da aprire (sub-issue di #20) | bring-up dello stack sul nodo Z620 del POD AI, rimisura budget, TC-E2E-1..7 | **in pausa** dal 20/12/2026 (decisione dell'utente, riferita da `hpc`): compose fix fatto, deploy bloccato dal finding #40; si riprende quando sul nodo arrivano i nuovi dischi e lo store dei container è spostato; la ripresa la segnala `hpc`, la predisposizione resta valida |
+| WO-M8.0 | da aprire (sub-issue di #20) | bring-up dello stack sul nodo Z620 del POD AI, rimisura budget, TC-E2E-1..7 | **in corso**: pausa del 20/12/2026 per il finding #40 chiusa lo stesso giorno, `hpc` ha spostato lo store delle immagini sul disco dati e dato il GO diretto alla ripresa; deploy in corso |
 | WO-M8.1 | da aprire (sub-issue di #20) | schema L6 formale + validatore + verify in CI | da avviare |
 | WO-M8.2 | da aprire | bootstrap retroattivo dei casi storici nello schema | da avviare; dipende da WO-M8.1 e D12 |
 | WO-M8.3 | da aprire | primo lotto stampato-misurato, tabella di concordanza virtuale↔fisico | da avviare; dipende da WO-M8.1 e WO-M8.0 |
