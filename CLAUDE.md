@@ -92,9 +92,10 @@ Origine di ciascuna in `docs/governance.md` §2.
 
 | WO | Issue | Oggetto | Stato |
 |---|---|---|---|
+| WO-M8.0 | da aprire (sub-issue di #20) | bring-up dello stack sul nodo Z620 del POD AI, rimisura budget, TC-E2E-1..7 | da avviare; utente ha autorizzato `hpc` il 20/12/2026, GO diretto di `hpc` all'esecutrice |
 | WO-M8.1 | da aprire (sub-issue di #20) | schema L6 formale + validatore + verify in CI | da avviare |
 | WO-M8.2 | da aprire | bootstrap retroattivo dei casi storici nello schema | da avviare; dipende da WO-M8.1 e D12 |
-| WO-M8.3 | da aprire | primo lotto stampato-misurato, tabella di concordanza virtuale↔fisico | da avviare; dipende da WO-M8.1 |
+| WO-M8.3 | da aprire | primo lotto stampato-misurato, tabella di concordanza virtuale↔fisico | da avviare; dipende da WO-M8.1 e WO-M8.0 |
 | WO-ADG.6 | da aprire | etichette di fonte retroattive sui report storici (D5) | da avviare dopo il merge di F1 |
 
 Prompt di avvio: `docs/workorders-onboarding.md`. Dipendenze e milestone: `docs/roadmap.md`.

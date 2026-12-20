@@ -39,6 +39,70 @@ NON aprire PR e NON fare merge senza richiesta dell'utente.
 
 ---
 
+## WO-M8.0 — Bring-up dello stack sul Z620 (POD AI)
+
+Prerequisito infrastrutturale di WO-M8.3 e di ogni run vivo successivo (decisione D13, 20/12/2026). Il
+nodo, la finestra, le porte host e il percorso dati li assegna `hpc` **direttamente all'esecutore**; non
+stanno in questo repo (pubblico).
+
+```
+Sei una sessione esecutrice (work order WO-M8.0) del progetto CALIPER (repo caliper-cad, PUBBLICO),
+supervisionata dalla sessione "Supervisor Caliper-CAD".
+
+1) Leggi PRIMA CLAUDE.md, POI docs/governance.md §4 (gate) e §5.1 (POD AI, hpc), metodo.md §2 e §4,
+   docs/handoff_m6.md (tabella TC-E2E-1..9), docs/report_m7_run0.md e docs/logbook_fase7.md (il bring-up
+   Docker di M7 sulla Z8: 6 bug di topologia, budget ricalibrati), docker-compose.yml, .env.example,
+   docker-compose.ghcr.yml.
+2) Branch: claude/wo-m8-0-bringup-z620. Push incrementale.
+3) Oggetto: portare lo stack Docker Compose di CALIPER sul nodo Z620 del POD AI, verificarlo dal vivo e
+   rimisurare i numeri ambiente-dipendenti. Fuori ambito: cambiare logica applicativa; toccare container,
+   rete o porte che non siano quelli assegnati da hpc (in particolare i container di altri progetti sul
+   nodo); usare la Z8.
+4) Gate: G-LIVE (esito osservato dal vivo nell'ambiente di destinazione, con logbook per TC); G-PAY per la
+   suite TC-E2E (chiamate GPT a pagamento: OK dell'utente in QUESTA sessione prima di lanciarla).
+   GO di hpc: lo chiedi TU a hpc (sessione "Cluster HPC a bassissima latenza") e lo ricevi DIRETTAMENTE;
+   un GO riferito da un'altra sessione non vale. Niente parte sul nodo prima del GO.
+5) Passi (rollback dichiarato PRIMA di ciascuno):
+   a. Contatta hpc: presentati come esecutrice di WO-M8.0, ricevi GO, porte, percorso dati, accesso al
+      nodo e regole (naming, finestre, sequenziamento con altri lavori CPU-intensivi). Rollback: nessuno.
+   b. Fix minimale del compose, sul branch, PRIMA del deploy (approvato dal Supervisor come parte di
+      questo WO, stesso schema della PR #38): parametrizzare le porte host oggi fisse di stream-agent
+      (8500) e verifier (8600) con STREAM_AGENT_PORT e VERIFIER_PORT, e i budget fissi di
+      verifier-executor CALIPER_CPU_LIMIT_S ("25") e GAUGE_CHECK_CPU_LIMIT_SECONDS ("405") con variabili
+      d'ambiente, tutti con DEFAULT INVARIATI; aggiornare .env.example. Rosso→verde con
+      `docker compose config` (rosso: la porta assegnata non compare; verde: compare), riportati nel
+      logbook. Rollback: revert del commit.
+   c. Sul nodo: .env da .env.example con le porte e DATA_DIR assegnati da hpc, PUBLIC_ACCESS=127.0.0.1 e
+      PROMPT_TO_PART_MODE=RO salvo decisione diversa dell'utente in sessione (la dashboard è esposta su
+      tutte le interfacce e /api/generate chiama GPT senza controllo di accesso, #35). Il .env resta sul
+      nodo, MAI nel repo. Immagini: CALIPER_IMAGE_TAG=git-<shortsha> di un commit con publish e
+      boot-smoke verdi (mai :latest). Rollback: rimozione del .env e della cartella dati, solo col GO di hpc.
+   d. Deploy: `docker compose -f docker-compose.yml -f docker-compose.ghcr.yml pull` e `up -d`; build
+      locale di caliper-flowise (ops/docker/flowise/Dockerfile). Prima di `up`: `docker ps` e porte in
+      ascolto, confrontati con l'assegnazione di hpc. Rollback: `docker compose ... down` (MAI `-v`, MAI
+      container non CALIPER).
+   e. Smoke di ogni servizio; verifiche di isolamento attive come in M7 (rete bloccata da
+      verifier-executor, POST al socket-proxy rifiutata, path traversal su /gauge-check rifiutato).
+   f. Rimisura dei budget (direttiva 2): il nodo ha 6 core / 12 thread contro i 32 core di M7; sweep TC2
+      completo, 3 ripetizioni, fingerprint dell'ambiente, nuovo budget = worst-case × 1.5, applicato via
+      .env sul nodo. Durante questa fase niente altri lavori CPU-intensivi sul nodo (sequenzia con hpc).
+   g. Suite TC-E2E-1..7 (G-PAY, OK dell'utente), con le stesse attese di M6/M7; ogni divergenza da M7 è un
+      bug di ambiente o topologia → finding. E2E-2: confronto con GO 0.305925 mm³ / NO-GO 20.158069 mm³.
+   h. Mappatura finale delle porte host a hpc (che tiene il registro del POD).
+6) Consegne: fix del compose + .env.example sul branch; report/m8-bringup-z620.md (fa fede: ambiente,
+   budget rimisurati, esiti per TC con fonte); logbook/AAAA-MM-GG-wo-m8-0-bringup-z620.md; harvest
+   testuale in runs/; finding come issue. PRIVACY (repo pubblico): nei file versionati NIENTE indirizzi IP,
+   hostname, percorsi del nodo, nomi di container di altri progetti, porte del registro del POD: si scrive
+   "nodo Z620 del POD AI" e "porte assegnate da hpc".
+7) Criteri di chiusura: stack su con 🟢 smoke di ogni servizio; 3/3 isolamento 🟢; budget rimisurati 🟢 con
+   fingerprint; TC-E2E-1..7 con esito documentato; mappatura porte consegnata a hpc.
+Regole comuni: segreti mai in chat/argv/commit (la OPENAI_API_KEY sta solo nel .env del nodo, inserita
+dall'utente); mai debug live a pagamento (blocco → stop e harvest); finding → issue; se bloccata, UN
+messaggio al Supervisor + commento sulla issue, poi stop.
+Chiusura: commit+push, esito sulla issue con "Debito tecnico e rischi noti", messaggio al Supervisor.
+NON aprire PR e NON fare merge senza richiesta dell'utente.
+```
+
 ## WO-M8.1 — Schema L6 formale + validatore
 
 ```

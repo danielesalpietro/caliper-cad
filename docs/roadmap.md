@@ -40,11 +40,13 @@ del piano di adeguamento come sub-issue di #20.
 
 | WO | Oggetto | Gate | Dipende da | Chi | Stato |
 |---|---|---|---|---|---|
+| WO-M8.0 | Bring-up dello stack sul nodo Z620 del POD AI: fix porte/budget del compose, deploy, smoke, isolamento, rimisura budget, TC-E2E-1..7 | G-LIVE, G-PAY | GO diretto di `hpc` (D13; utente ha autorizzato `hpc` il 20/12/2026) | sessione esecutrice + `hpc` | da avviare |
 | WO-M8.1 | Schema L6 formale + validatore + verify in CI | G-CI | — | sessione esecutrice | da avviare |
 | WO-M8.2 | Bootstrap retroattivo dei casi storici nello schema | G-CI (validatore) | WO-M8.1, D12 | utente + Fabrizio, guidati da una sessione | da avviare |
-| WO-M8.3 | Primo lotto: stampa dei pezzi PASS-virtuali di M6/M7, misura, registrazione, concordanza | G-PHYS | WO-M8.1 | utente (stampa e calibro) + sessione | da avviare |
+| WO-M8.3 | Primo lotto: stampa dei pezzi PASS-virtuali di M6/M7, misura, registrazione, concordanza | G-PHYS | WO-M8.1, WO-M8.0 (G-code sul nodo) | utente (stampa e calibro) + sessione | da avviare |
 
-**Parallelismo:** WO-M8.2 e WO-M8.3 partono entrambi dopo WO-M8.1 e sono indipendenti tra loro (dati
+**Parallelismo:** WO-M8.0 e WO-M8.1 sono indipendenti (nodo vs codice/schema) e possono procedere insieme;
+WO-M8.2 e WO-M8.3 partono entrambi dopo WO-M8.1 e sono indipendenti tra loro (dati
 diversi, stesso schema). WO-M8.1 non dipende da nessuna istanza viva.
 
 ## Lavori trasversali
