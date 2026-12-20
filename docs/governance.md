@@ -101,8 +101,15 @@ Validi per tutti i WO. Ogni report che nomina un gate **ne ripete la definizione
     GPU** tra progetti e repo; fornisce la configurazione attuale dei nodi. Ogni deploy, avvio o arresto di
     container CALIPER sul POD AI richiede il GO di `hpc` dato direttamente all'esecutore (o il deploy lo fa
     `hpc`), più l'OK dell'utente per ciò che costa. Prima di occupare porte o risorse si verifica `docker ps`.
-    Da catapult-v2 (⚪, fonte esterna): la Z8 è dedicata a quel progetto dal 13/12/2026 e, in caso di
-    contesa, catapult ha la precedenza su tutte le GPU; la regola attuale la conferma `hpc`.
+    Risposta di `hpc` del 20/12/2026: nodo proposto per CALIPER il **Z620** (GPU più libera, nessun
+    servizio critico; sequenziato da `hpc` con altri lavori in arrivo sullo stesso nodo); la Z8 è il nodo
+    più carico. Precedenza GPU (regola impostata dall'utente): sulla Z8 la simulazione quantistica
+    dell'utente e catapult-v2; in contesa catapult-v2 ha la precedenza. Deploy: dopo l'autorizzazione
+    dell'utente nella sessione di `hpc`, `hpc` dà il GO diretto all'esecutore e assegna nodo, finestra e
+    **porte host libere dall'inventario** (mai i default); `restart: unless-stopped` e dati in `./data`
+    accettati. Versioni esatte (driver, CUDA, Container Toolkit), RAM e porte occupate arrivano
+    dall'inventario live di `hpc`. Gli indirizzi e i dettagli dei nodi **non** entrano in questo repo
+    (pubblico): restano nelle sessioni e nei documenti privati dell'homelab.
   - **RunPod**: l'utente (spesa e accensione dei pod).
   - **Misure fisiche e casi storici L6**: l'utente e Fabrizio (citato in #20), raggiungibile solo tramite
     l'utente.
@@ -186,7 +193,7 @@ La sede doppia è voluta (D2, 20/12/2026): **fino a M7** report e logbook stanno
 | D4 | Issue di supervisione fissa al posto di #18 | 20/12/2026 | idem |
 | D5 | Etichette di fonte, anche retroattive | 20/12/2026 | idem |
 | D6 | Coda «Debito tecnico e rischi noti» in PR e issue di finding | 20/12/2026 | idem |
-| D13 | Lo stack CALIPER si testa su uno dei due nodi del POD AI (Z8 G4 con RTX PRO 4000, Z620 con RTX 5060 Ti 16 GB), in una finestra chiesta a `hpc`, che è responsabile del deploy di nuovi container e della contesa delle GPU e fornisce la configurazione dei nodi | 20/12/2026 | §5.1; richiesta a `hpc` in corso |
+| D13 | Lo stack CALIPER si testa su uno dei due nodi del POD AI (Z8 G4 con RTX PRO 4000, Z620 con RTX 5060 Ti 16 GB), in una finestra chiesta a `hpc`, che è responsabile del deploy di nuovi container e della contesa delle GPU e fornisce la configurazione dei nodi | 20/12/2026 | §5.1; nodo proposto da `hpc`: Z620, in attesa del GO dell'utente a `hpc` |
 
 Le scelte esplicite precedenti restano valide e tracciate nella loro sede: nessun controllo di accesso su
 `/api/generate` per accelerare (#35, 25/08/2026); dashboard mai gated da `PUBLIC_ACCESS` (`CLAUDE.md` §1).
