@@ -85,8 +85,9 @@ supervisionata dalla sessione "Supervisor Caliper-CAD".
       nodo, MAI nel repo. Immagini: CALIPER_IMAGE_TAG=git-<shortsha> di un commit con publish e
       boot-smoke verdi (mai :latest). Rollback: rimozione del .env e della cartella dati, solo col GO di hpc.
    d. Deploy: `docker compose -f docker-compose.yml -f docker-compose.ghcr.yml pull` e `up -d`; build
-      locale di caliper-flowise (ops/docker/flowise/Dockerfile). Prima di `up`: `docker ps` e porte in
-      ascolto, confrontati con l'assegnazione di hpc. Rollback: `docker compose ... down` (MAI `-v`, MAI
+      locale di caliper-flowise (ops/docker/flowise/Dockerfile). Prima del `pull`: `docker info`
+      (driver-type) e `df -h` del filesystem del content store reale contro ~25–30 GB di immagini
+      (finding #40). Prima di `up`: `docker ps` e porte in ascolto, confrontati con l'assegnazione di hpc. Rollback: `docker compose ... down` (MAI `-v`, MAI
       container non CALIPER).
    e. Smoke di ogni servizio; verifiche di isolamento attive come in M7 (rete bloccata da
       verifier-executor, POST al socket-proxy rifiutata, path traversal su /gauge-check rifiutato).
