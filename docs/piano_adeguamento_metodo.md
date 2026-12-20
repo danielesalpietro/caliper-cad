@@ -1,7 +1,7 @@
 # Piano di adeguamento — metodo e struttura di caliper-cad sul modello catapult-v2
 
-> **Stato:** proposta del Supervisor caliper-cad, 20/12/2026. Nessuna modifica eseguita: il piano
-> parte solo dopo le decisioni dell'utente in §4. Fonti: `CLAUDE.md`, `docs/governance.md`,
+> **Stato:** proposta del Supervisor caliper-cad, 20/12/2026. **D1–D6 decise dall'utente il 20/12/2026**
+> (§4); il piano è approvato nell'impostazione, nessuna fase ancora eseguita. Fonti: `CLAUDE.md`, `docs/governance.md`,
 > `metodo.md`, `docs/workorders-onboarding.md`, `docs/roadmap.md`, `scripts/README.md`,
 > `scripts/install-hooks.sh`, `scripts/04_check_docs.sh` e un logbook di
 > `catapult-v2-reverse-engineering-lab` (`origin/main` @ `e1b20c2`, letti in sola lettura), più la
@@ -62,16 +62,16 @@
 - **Gate di sicurezza hardware (G0–G5, G-OOB)**: si traduce il *concetto* di gate nei gate di caliper (§5.2),
   non i gate stessi.
 
-## 4. Decisioni richieste all'utente (prima di partire)
+## 4. Decisioni dell'utente (20/12/2026)
 
-| # | Decisione | Proposta del Supervisor |
+| # | Decisione | Esito (utente, 20/12/2026) |
 |---|---|---|
-| **D1** | Adottare il modello a **work order** (WO = issue + branch + prompt + report + logbook) dentro le milestone esistenti | Sì: la milestone M<n> resta l'unità di programma, il WO è l'unità di lavoro. M8 diventa la prima madre (#20) con WO figli (schema L6, bootstrap, lotto fisico) |
-| **D2** | Riorganizzare `docs/` in `docs/` + `report/` + `logbook/` con `git mv` | Sì, ma in una PR **separata** e solo dopo che il controllo dei link (F2) è verde, così si vede cosa si rompe. I logbook di fase storici si spostano **senza** essere spezzati per giorno |
-| **D3** | Vietare lo squash (impostazione del repo) e proteggere `develop` | Sì: `allow_squash_merge=false`. Lo cambia l'utente nelle impostazioni (non lo fa una sessione). Protezione di `develop` con PR obbligatoria: a scelta dell'utente |
-| **D4** | Nuovo canale di supervisione al posto di #18 (chiuso) | #20 (M8) come issue madre e canale per M8 |
-| **D5** | Etichette di fonte nei documenti | Adattate a caliper (§5.3) e obbligatorie da M8 in poi; nessuna riscrittura retroattiva dei documenti storici |
-| **D6** | Blocco in coda alle PR e issue di finding | «Debito tecnico e rischi noti» |
+| **D1** | Modello a **work order** (WO = issue + branch + prompt + report + logbook) | ✅ **WO dentro le milestone.** La milestone M<n> resta l'unità di programma, il WO è l'unità di lavoro; prompt brevi. M8 (#20) è la prima milestone con WO figli: schema L6, bootstrap storico, primo lotto fisico |
+| **D2** | Riorganizzazione di `docs/` | ✅ **Solo i documenti nuovi.** I file storici restano dove sono (nessun `git mv`, nessun link rotto); da M8 in poi i report vanno in `report/` e i logbook in `logbook/`. La struttura doppia si dichiara in `docs/governance.md` §layout e nella mappa di `CLAUDE.md` |
+| **D3** | Merge e protezione di `develop` | ✅ **Niente squash + protezione.** `allow_squash_merge=false`; su `develop` PR obbligatoria con `regression.yml` come check richiesto. **Le impostazioni le cambia l'utente su GitHub**, non una sessione |
+| **D4** | Canale di supervisione al posto di #18 (chiusa) | ✅ **Issue di supervisione fissa**, permanente e valida per tutte le milestone; le issue di milestone (es. #20) restano issue madri di contenuto. Commento su #18 con il rimando |
+| **D5** | Etichette di fonte (§5.3) | ✅ **Sì, anche retroattive**: obbligatorie da M8 in poi, e ripassata dei report storici principali (fase F6) |
+| **D6** | Blocco in coda a PR e issue di finding | ✅ **«Debito tecnico e rischi noti»**: cosa resta aperto, cosa non è verificato (con l'etichetta di fonte), i rischi già tracciati che la PR tocca (es. #35, #36). Modello in `.github/pull_request_template.md` (F2) |
 
 ## 5. Il piano
 
@@ -114,39 +114,63 @@ Docker o workflow di CI, quindi nessun run a pagamento e nessun impatto su `regr
    applicate alle 6 issue aperte.
 6. `scripts/README.md`: indice degli script esistenti sparsi (`ops/runpod/*.sh`, `bench/`, `config/gauges/`),
    senza spostarli.
+7. `.github/pull_request_template.md` con il blocco finale «Debito tecnico e rischi noti» (D6) e la riga
+   «Fonti» (etichette di §5.3); stesso blocco in un modello di issue `finding`.
+8. Dopo la PR, a cura dell'utente su GitHub (D3): `allow_squash_merge=false` e protezione di `develop`
+   (PR obbligatoria, check richiesto `regression.yml / verify-scripts`). Il Supervisor verifica poi l'esito
+   via API e lo registra nella issue di supervisione.
 
 **Verifica:** hook provato rosso→verde (un commit con un finto `.env` deve essere bloccato **prima** di
 dichiararlo attivo, direttiva 1); `04_check_docs.sh` eseguito e il suo output riportato nella PR.
 
-### F3 — Riorganizzazione del layout (dopo D2)
+### F3 — Layout per i documenti nuovi (D2: i file storici non si spostano)
 
 ```
 CLAUDE.md  README.md  CHANGELOG.md  metodo.md
-docs/       governance, roadmap, workorders-onboarding, glossario, architettura, piano_recupero,
-            review_tecnica, runbook_runpod, retrospettiva, revisioni/
-docs/handoff/   handoff_m1..m6_run1 (i prompt storici dei WO)
-report/     report_run0, report_m7_run0, hardware_fingerprint_run1, … (un report per WO da M8)
-logbook/    logbook.md (indice per milestone), logbook_fase1..7 e runpod_run0 storici;
-            da M8: AAAA-MM-GG-wo-<n>-<tema>.md
+docs/       INVARIATA per i file esistenti (handoff_m*, logbook_fase*, report_run0, …);
+            nuovi: governance, roadmap, workorders-onboarding, glossario, revisioni/
+report/     NUOVA: un report per WO da M8 (report/<milestone>-<area>.md)
+logbook/    NUOVA: da M8, AAAA-MM-GG-wo-<n>-<tema>.md; docs/logbook.md resta l'indice per milestone
 runs/       invariato (harvest dei run: è la persistenza voluta dalla direttiva 7)
 ```
-- Tutto con `git mv` (la storia dei file resta), link aggiornati nello stesso commit, `04_check_docs.sh`
-  verde prima della PR. Il `.docx` della Project Plan Review resta in `docs/` (o in una release, a scelta).
+- Nessun `git mv`, nessun link rotto. Si creano solo `report/README.md` e `logbook/README.md` (convenzioni
+  di nome e rimando ai documenti storici in `docs/`).
+- `docs/governance.md` §layout e la mappa dei documenti di `CLAUDE.md` dichiarano la doppia sede:
+  «fino a M7 in `docs/`, da M8 in `report/` e `logbook/`».
 - `services/`, `ops/`, `config/`, `bench/` **non si toccano**: i percorsi sono usati da Docker, CI e codice.
+- F3 è piccola: può confluire nella PR di F1.
 
 ### F4 — Issue e canali (dopo D1, D4)
 
-1. #20 diventa issue madre di M8 con sub-issue WO (`WO-M8.1` schema L6 + validatore, `WO-M8.2` bootstrap
-   retroattivo con l'utente/Fabrizio, `WO-M8.3` primo lotto stampato-misurato), ciascuna col suo prompt in
-   `docs/workorders-onboarding.md`.
-2. Commento su #18 (chiusa) che rimanda al nuovo canale.
-3. Le decisioni aperte D1…Dn di governance §6 hanno ciascuna una issue con label `decisione-utente`.
+1. **Issue di supervisione fissa** (D4), per esempio «Supervisione — canale permanente del Supervisor»,
+   label `owner:supervisor`: decisioni dell'utente con data, blocchi delle sessioni, GO/NO-GO, esiti dei WO.
+   Non si chiude a fine milestone. `CLAUDE.md` §4 e `docs/governance.md` la citano al posto di #18.
+2. #20 resta issue madre **di contenuto** di M8, con sub-issue WO (`WO-M8.1` schema L6 + validatore,
+   `WO-M8.2` bootstrap retroattivo con l'utente/Fabrizio, `WO-M8.3` primo lotto stampato-misurato),
+   ciascuna col suo prompt in `docs/workorders-onboarding.md`.
+3. Commento su #18 (chiusa) che rimanda alla issue di supervisione.
+4. Le decisioni aperte di governance §6 hanno ciascuna una issue con label `decisione-utente`.
+5. Le issue si aprono solo quando la PR di F1 è mergiata (i loro testi citano i documenti di F1).
 
 ### F5 — Revisione di coerenza
 
 Una sessione Revisore separata (sola lettura) confronta `CLAUDE.md`, governance, roadmap, CHANGELOG, README
 e lo stato delle issue; esito in `docs/revisioni/revisione-AAAA-MM-GG.md`. Da qui in poi: una revisione dopo
 ogni milestone o ondata di WO (S14).
+
+### F6 — Etichette di fonte retroattive (D5)
+
+Ripassata dei documenti storici che fanno fede sui fatti, **senza cambiarne il contenuto**: si aggiunge solo
+l'etichetta di fonte alle affermazioni di esito (🟢/🔵/⚪/…), e dove la fonte non si ricostruisce si scrive ⚪
+con una nota, non si indovina. Ordine, dal più citato:
+1. `docs/report_run0.md`, `docs/report_m7_run0.md`, `docs/logbook_fase6.md` (M6/M7, le prove dal vivo);
+2. `docs/review_tecnica.md` (C1–C11: quali criticità sono osservate e quali dedotte);
+3. `docs/logbook_fase1..5.md` e `docs/logbook_fase7.md`;
+4. `README.md` (sezione Status, in inglese: legenda nella stessa lingua).
+
+Ogni documento ripassato: un commit, con il conteggio prima/dopo delle affermazioni ⚪ riportato nella PR.
+Lavoro adatto a una sessione esecutrice separata, con un WO proprio (`WO-ADG.6`), mentre il Supervisor
+segue F1–F4. Un ⚪ trovato dove il testo dichiarava un esito verde = **finding**, una issue (direttiva 10).
 
 ## 5.2 Gate di caliper (proposta per governance §2.3)
 
@@ -168,17 +192,22 @@ M6: le giunture mai esercitate erano tutte 🔵).
 ## 6. Ordine e dipendenze
 
 ```
-D1–D6 (utente) ─► F1 governance ─► F2 strumenti ─► F3 layout ─► F5 revisione
-                         └──────────► F4 issue M8 ─► (WO di M8, sessioni esecutrici)
+D1–D6 ✅ ─► F1 governance + F3 layout (una PR) ─► F4 issue (supervisione, WO di M8) ─► WO di M8
+       └─► F2 strumenti (PR) ─► impostazioni GitHub (utente, D3)
+       └─► F6 fonti retroattive (WO a parte, dopo F1 per la legenda) ─────────────────► F5 revisione
 ```
-F1 e F2 possono procedere in parallelo (file diversi). F3 solo dopo F2 (serve il controllo dei link).
-I WO di M8 possono partire subito dopo F1+F4: non aspettano F3.
+F1 e F2 in parallelo (file diversi). F6 parte quando la legenda di §5.3 è in `metodo.md` (F1 mergiata).
+F5 chiude, dopo F1–F4 e F6. I WO di M8 partono dopo F1+F4, senza aspettare F2 o F6.
 
 ## 7. Rischi del piano stesso
 
-- Il riordino di `docs/` rompe i link esterni (issue, release notes, README su GitHub che puntano a
-  `docs/logbook_fase6.md`, ecc.): mitigazione = file segnaposto con il rimando nei 3–4 percorsi più citati,
-  oppure accettare la rottura sulle issue chiuse. Da decidere in D2.
+- Doppia sede dei documenti (storici in `docs/`, nuovi in `report/`/`logbook/`, D2): mitigazione = la regola
+  è scritta in governance e in `CLAUDE.md`, e `04_check_docs.sh` segnala un report o logbook nuovo creato in
+  `docs/`.
+- La protezione di `develop` (D3) blocca anche il Supervisor: le correzioni ai documenti vivi passano sempre
+  da PR, come già previsto dalla direttiva 3.
+- La ripassata retroattiva (F6) può far emergere esiti dichiarati verdi senza prova osservata: è lo scopo,
+  ma va trattata come finding, non corretta in silenzio.
 - Il modello WO aggiunge carta: per un progetto a una persona va tenuto leggero (un prompt di 30 righe,
   non un capitolato).
 - Le sessioni passate citano percorsi vecchi nelle memorie: dopo F3 vanno verificate.
