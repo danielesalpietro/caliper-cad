@@ -67,14 +67,21 @@ supervisionata dalla sessione "Supervisor Caliper-CAD".
       nodo e regole (naming, finestre, sequenziamento con altri lavori CPU-intensivi). Rollback: nessuno.
    b. Fix minimale del compose, sul branch, PRIMA del deploy (approvato dal Supervisor come parte di
       questo WO, stesso schema della PR #38): parametrizzare le porte host oggi fisse di stream-agent
-      (8500) e verifier (8600) con STREAM_AGENT_PORT e VERIFIER_PORT, e i budget fissi di
-      verifier-executor CALIPER_CPU_LIMIT_S ("25") e GAUGE_CHECK_CPU_LIMIT_SECONDS ("405") con variabili
-      d'ambiente, tutti con DEFAULT INVARIATI; aggiornare .env.example. Rosso→verde con
+      (8500) e verifier (8600) con STREAM_AGENT_PORT e VERIFIER_PORT, l'indirizzo di bind della
+      dashboard (oggi "${DASHBOARD_PORT}:8000", cioè tutte le interfacce) con una variabile propria
+      DASHBOARD_BIND (default 0.0.0.0, comportamento invariato: la dashboard resta fuori da
+      PUBLIC_ACCESS per la scelta esplicita in CLAUDE.md §1), e i budget fissi di verifier-executor
+      CALIPER_CPU_LIMIT_S ("25") e GAUGE_CHECK_CPU_LIMIT_SECONDS ("405") con variabili d'ambiente, tutti
+      con DEFAULT INVARIATI; aggiornare .env.example. Rosso→verde con
       `docker compose config` (rosso: la porta assegnata non compare; verde: compare), riportati nel
       logbook. Rollback: revert del commit.
-   c. Sul nodo: .env da .env.example con le porte e DATA_DIR assegnati da hpc, PUBLIC_ACCESS=127.0.0.1 e
-      PROMPT_TO_PART_MODE=RO salvo decisione diversa dell'utente in sessione (la dashboard è esposta su
-      tutte le interfacce e /api/generate chiama GPT senza controllo di accesso, #35). Il .env resta sul
+   c. Sul nodo: .env da .env.example con le porte e DATA_DIR assegnati da hpc. CONDIZIONE DEL GO DI hpc
+      (20/12/2026, non negoziabile senza OK esplicito dell'utente a hpc): TUTTE le porte host di CALIPER
+      in bind su 127.0.0.1, nessuna su 0.0.0.0 — PUBLIC_ACCESS=127.0.0.1, DASHBOARD_BIND=127.0.0.1, e
+      PROMPT_TO_PART_MODE=RO (/api/generate chiama GPT senza controllo di accesso, #35). Prima di `up`,
+      dimostra a hpc il bind con l'output di `docker compose config` (sezioni ports); dopo `up`, con
+      `ss -ltnp` sulle porte assegnate. Un accesso dalla LAN lo decide solo l'utente con hpc (reverse
+      proxy con autenticazione, non esposizione diretta). Il .env resta sul
       nodo, MAI nel repo. Immagini: CALIPER_IMAGE_TAG=git-<shortsha> di un commit con publish e
       boot-smoke verdi (mai :latest). Rollback: rimozione del .env e della cartella dati, solo col GO di hpc.
    d. Deploy: `docker compose -f docker-compose.yml -f docker-compose.ghcr.yml pull` e `up -d`; build
