@@ -1,0 +1,164 @@
+# Onboarding dei work order — CALIPER
+
+Supervisor: sessione **«Supervisor Caliper-CAD»** (coordina, non esegue i WO). Ogni WO è sub-issue della
+issue madre della sua milestone, ha un branch dedicato e un deliverable proprio. L'utente avvia la sessione
+esecutrice **aperta nel repo `caliper-cad`** incollando il prompt del WO; lo stesso prompt va come commento
+sulla issue del WO (issue #9). Regole: [`governance.md`](governance.md) §3, checklist: [`../metodo.md`](../metodo.md) §4.
+
+> Un WO riattivato dopo settimane ha il prompt **rigenerato dai documenti correnti**. I prompt di M8 qui
+> sotto sono stati scritti il 20/12/2026, dopo una pausa del progetto dal 31/08/2026: verificare i percorsi
+> citati prima di eseguire.
+
+**Regole comuni (ripetute in ogni prompt):** leggere PRIMA `CLAUDE.md`, POI la issue; segreti mai in chat,
+argv, commit; nessun passo che cambia uno stato senza rollback dichiarato; rosso→verde per ogni fix;
+esiti con etichetta di fonte e ambiente; logbook per giorno; finding → issue; PR solo su richiesta
+dell'utente, nessun merge; se bloccati, **un** messaggio al Supervisor + commento sulla issue, poi stop.
+
+---
+
+## Modello di prompt
+
+```
+Sei una sessione esecutrice (work order WO-M<n>.<k>) del progetto CALIPER (repo caliper-cad, pubblico),
+supervisionata dalla sessione "Supervisor Caliper-CAD".
+
+1) Leggi PRIMA CLAUDE.md, POI la issue #<n>, POI: <documenti specifici>.
+2) Branch: claude/wo-m<n>-<k>-<tema> da develop aggiornato. Push incrementale.
+3) Oggetto: <cosa produrre>.
+   Fuori ambito: <cosa NON fare>.
+4) Prerequisiti e gate: <gate, con la definizione ripetuta>.
+5) Passi (ognuno col suo rollback, dichiarato PRIMA di eseguirlo):
+   a. ... — rollback: ...
+6) Consegne: report/m<n>-<area>.md (fa fede), logbook/AAAA-MM-GG-wo-m<n>-<k>-<tema>.md, verify_*.py in
+   regression.yml, eventuali finding come issue (label finding).
+7) Criteri di chiusura: <verificabili, con fonte attesa: 🟢/🔵/📐>.
+Regole comuni: <ripetute dall'intestazione di docs/workorders-onboarding.md>.
+Chiusura: commit+push, esito sulla issue con "Debito tecnico e rischi noti", messaggio al Supervisor.
+NON aprire PR e NON fare merge senza richiesta dell'utente.
+```
+
+---
+
+## WO-M8.1 — Schema L6 formale + validatore
+
+```
+Sei una sessione esecutrice (work order WO-M8.1) del progetto CALIPER (repo caliper-cad, pubblico),
+supervisionata dalla sessione "Supervisor Caliper-CAD".
+
+1) Leggi PRIMA CLAUDE.md, POI la issue di WO-M8.1 (sub-issue di #20) e #20, POI:
+   docs/piano_recupero.md §3/M8, docs/review_tecnica.md C5 e C11, docs/governance.md §4 (gate),
+   metodo.md §2 (fonti). Codice che oggi legge i casi L6: services/stream-agent/app.py (scansione di
+   DATASET_DIR, file *.json, source=physical) e services/orchestrator/virtual_memory.py
+   (_iter_physical_cases, has_physical_failure); in docker-compose.yml L6_DATASET_DIR=/data/dataset.
+2) Branch: claude/wo-m8-1-schema-l6 da develop aggiornato. Push incrementale.
+3) Oggetto: schema formale del Livello 6 (un caso fisico = un file JSON) con validatore e verify.
+   Campi obbligatori (piano_recupero §3/M8): spec arricchita (incl. thread_standard per il matching di
+   geometry_key), provenienza (l2_strategy / generator), macchina, materiale/batch, data, misura, esito,
+   checker_version. Chiudi l'ambiguità specifica_strutturata/spec ed esito/outcome con UN nome per campo,
+   e dichiara come si leggono i file esistenti con i nomi vecchi (compatibilità o migrazione: proposta).
+   Fuori ambito: registrare casi reali (WO-M8.2/M8.3); cambiare la logica del gate anti-bias; toccare
+   Docker o i chatflow.
+4) Gate: G-CI — regression.yml verde sul branch (verify con mock dichiarati).
+5) Passi:
+   a. Inventario dei campi oggi letti da stream-agent e virtual_memory (sola lettura) — rollback: nessuno.
+   b. Test rosso: verify_l6_schema.py che fallisce sul codice attuale (nessuno schema/validatore) — rollback:
+      revert del commit.
+   c. Schema (JSON Schema o dataclass, motivare la scelta) + validatore + fixture valide e invalide
+      (campo mancante, esito non ammesso, checker_version assente) — rollback: revert.
+   d. Aggancio del validatore dove i casi vengono letti, senza cambiare il comportamento sui casi validi;
+      un caso invalido viene scartato con un log esplicito, mai indicizzato in silenzio — rollback: revert.
+   e. Il verify entra in regression.yml come step esplicito — rollback: revert.
+   Un cambio a codice condiviso (stream-agent, virtual_memory) è una PROPOSTA sulla issue prima del commit.
+6) Consegne: schema + validatore versionati, verify in CI, report/m8-schema-l6.md (fa fede: campi, scelte,
+   compatibilità), logbook/AAAA-MM-GG-wo-m8-1-schema-l6.md.
+7) Criteri di chiusura: verify rosso osservato prima (🔵, riportato nel logbook) e verde dopo (🔵 CI, link
+   alla run); fixture invalide rifiutate; nessuna regressione negli altri verify.
+Regole comuni: segreti mai in chat/argv/commit; rollback prima di ogni passo; esiti con etichetta di fonte;
+finding → issue; se bloccata, UN messaggio al Supervisor + commento sulla issue, poi stop.
+Chiusura: commit+push, esito sulla issue con "Debito tecnico e rischi noti", messaggio al Supervisor.
+NON aprire PR e NON fare merge senza richiesta dell'utente.
+```
+
+## WO-M8.2 — Bootstrap retroattivo dei casi storici
+
+```
+Sei una sessione esecutrice (work order WO-M8.2) del progetto CALIPER (repo caliper-cad, pubblico),
+supervisionata dalla sessione "Supervisor Caliper-CAD". Lavoro guidato: i dati li fornisce l'utente
+(casi già validati da Fabrizio, raggiungibile solo tramite l'utente).
+
+1) Leggi PRIMA CLAUDE.md, POI la issue di WO-M8.2 e #20, POI report/m8-schema-l6.md (schema di WO-M8.1),
+   docs/review_tecnica.md (Rischio #8, bias di sopravvivenza), metodo.md §2.
+2) Branch: claude/wo-m8-2-bootstrap-l6. Push incrementale.
+3) Oggetto: registrare nello schema L6 i casi storici già validati fisicamente, FAIL inclusi se esistono.
+   Fuori ambito: modificare lo schema (eventuali lacune → proposta sulla issue di WO-M8.1); inventare
+   campi mancanti (un campo che l'utente non conosce resta vuoto/ignoto, dichiarato, mai stimato).
+4) Prerequisiti: WO-M8.1 mergiato; decisione D12 (N casi minimi) presa dall'utente. Gate: G-CI (ogni caso
+   passa il validatore).
+5) Passi:
+   a. Con l'utente: elenco dei casi disponibili, con ciò che si sa di ciascuno — rollback: nessuno.
+   b. Un file per caso, validato — rollback: rimozione del file.
+   c. Se non esistono FAIL storici: dichiarare il bias di sopravvivenza nel report, non ometterlo.
+   d. Verifica che stream-agent li indicizzi (🔵 con mock o 🟢 sullo stack vivo, dichiarare quale) —
+      rollback: nessuno (sola lettura).
+   Dati personali o di terzi non necessari: fuori dal repo (pubblico).
+6) Consegne: casi L6 validati, report/m8-bootstrap-l6.md (elenco, provenienza, lacune, bias),
+   logbook/AAAA-MM-GG-wo-m8-2-bootstrap-l6.md.
+7) Criteri di chiusura: ≥ N casi (D12) validati; ogni caso con provenienza; bias dichiarato.
+Regole comuni e chiusura: come nel modello. NON aprire PR e NON fare merge senza richiesta dell'utente.
+```
+
+## WO-M8.3 — Primo lotto fisico e concordanza virtuale↔fisico
+
+```
+Sei una sessione esecutrice (work order WO-M8.3) del progetto CALIPER (repo caliper-cad, pubblico),
+supervisionata dalla sessione "Supervisor Caliper-CAD". La stampa e la misura le fa l'utente.
+
+1) Leggi PRIMA CLAUDE.md, POI la issue di WO-M8.3 e #20, POI report/m8-schema-l6.md,
+   docs/report_m7_run0.md (primo G-code, profilo config/prusaslicer/caliper-pla.ini),
+   docs/logbook_fase6.md (numeri GO/NO-GO di E2E-2), metodo.md §2.
+2) Branch: claude/wo-m8-3-lotto-fisico. Push incrementale.
+3) Oggetto: stampare i pezzi PASS-virtuali di M6/M7 (e, se l'utente vuole, un FAIL-virtuale noto come
+   controllo), misurarli al calibro, registrarli nello schema L6, produrre la tabella di concordanza
+   virtuale↔fisico (domanda aperta #2 della review, la domanda fondante del progetto).
+   Fuori ambito: cambiare tolleranze o calibri per "far tornare" la concordanza; la discordanza è un
+   risultato, va registrata (finding), non corretta.
+4) Prerequisiti: WO-M8.1 mergiato. Gate: G-PHYS — pezzo stampato e misurato al calibro, registrato nello
+   schema L6 (definizione da ripetere nel report).
+5) Passi:
+   a. Scelta dei pezzi e del protocollo di misura con l'utente (cosa si misura, con che strumento, quante
+      ripetizioni) PRIMA di stampare — rollback: nessuno.
+   b. G-code con lo stack (slicer-watcher / PrusaSlicer). Sulla Z8 solo con il GO dell'utente e di hpc
+      (dal 13/12/2026 dedicata a catapult-v2, docs/governance.md §5.1); verificare prima porte e servizi
+      (docker ps). In alternativa il G-code si produce su un'altra macchina con lo stesso profilo
+      config/prusaslicer/caliper-pla.ini, dichiarandolo — rollback: nessuno stato cambiato oltre ai file
+      prodotti.
+   c. Stampa e misura (utente) — 📐; registrazione validata — rollback: rimozione del file.
+   d. Tabella di concordanza nel report e voce nel logbook.
+6) Consegne: casi L6 del lotto, report/m8-concordanza.md (protocollo, misure 📐, tabella, discordanze),
+   logbook/AAAA-MM-GG-wo-m8-3-lotto-fisico.md, finding per ogni discordanza.
+7) Criteri di chiusura: ≥ 1 lotto stampato-misurato-registrato; tabella di concordanza con fonti.
+Regole comuni e chiusura: come nel modello. NON aprire PR e NON fare merge senza richiesta dell'utente.
+```
+
+## WO-ADG.6 — Etichette di fonte retroattive (D5)
+
+```
+Sei una sessione esecutrice (work order WO-ADG.6, piano di adeguamento) del progetto CALIPER (repo
+caliper-cad, pubblico), supervisionata dalla sessione "Supervisor Caliper-CAD".
+
+1) Leggi PRIMA CLAUDE.md, POI la sua issue, POI metodo.md §2 (legenda e regole) e
+   docs/piano_adeguamento_metodo.md §5 F6.
+2) Branch: claude/wo-adg-6-fonti. Un commit per documento.
+3) Oggetto: aggiungere le etichette di fonte alle affermazioni di ESITO dei documenti storici, senza
+   cambiarne il contenuto. Ordine: docs/report_run0.md, docs/report_m7_run0.md, docs/logbook_fase6.md;
+   poi docs/review_tecnica.md; poi docs/logbook_fase1..5.md e docs/logbook_fase7.md; infine README.md
+   (sezione Status, legenda in inglese).
+   Fuori ambito: correggere esiti, riscrivere frasi, spostare file (D2: gli storici restano in docs/).
+4) Regole: dove la fonte non si ricostruisce dal documento, dai runs/ o dalla storia git, si scrive ⚪ con
+   una nota, non si indovina. Un ⚪ dove il testo dichiarava un esito verde = finding (issue).
+   Nelle colonne di STATO (es. tabella milestone di docs/logbook.md) 🟢/🟡 restano stato: non toccarle.
+5) Consegne: i documenti etichettati; nella PR, per ogni documento, il conteggio di affermazioni etichettate
+   per tipo (🟢/🔵/📐/📄/⚪/🌐); logbook/AAAA-MM-GG-wo-adg-6-fonti.md.
+6) Criteri di chiusura: tutti i documenti dell'elenco ripassati; finding aperti per i ⚪ critici.
+Regole comuni e chiusura: come nel modello. NON aprire PR e NON fare merge senza richiesta dell'utente.
+```
