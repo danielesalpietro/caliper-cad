@@ -77,6 +77,9 @@ Regole d'uso:
 - [ ] **Rollback noto prima di ogni passo** che cambia uno stato (servizio, container, volume, impostazione):
       senza rollback noto non si esegue.
 - [ ] Prima si legge, poi si scrive (stato dei servizi, porte occupate con `docker ps`, variabili presenti).
+- [ ] **Nodo nuovo, prima di ogni `docker pull`/`build`:** `docker info` (driver-type: con l'image store di
+      containerd le immagini stanno nella root di containerd, non in `data-root`) e `df -h` del filesystem che
+      ospita davvero il content store, confrontati con la dimensione delle immagini (finding #40).
 - [ ] **Run a pagamento:** G-PAY, checklist `docs/runbook_runpod.md` §0.4 compilata e OK dell'utente in
       sessione; regola di costo (blocco → harvest + stop).
 - [ ] Nessun segreto in chat, argv, commit o log versionati.

@@ -168,3 +168,9 @@ comportamento non coperto da un verify è un comportamento non garantito.
   macchina.
 - Il fatto riferito va verificato: «servizio fermato» si controlla, un servizio con riavvio automatico può
   essere ripartito da solo (lezione catapult-v2, 20/12/2026).
+- Docker 29 con image store di containerd (`docker info` → `driver-type: io.containerd.snapshotter.v1`):
+  blob e snapshot delle immagini stanno nella root di containerd (default `/var/lib/containerd`, sul
+  filesystem di root), **non** nella `data-root` di `daemon.json`. «Docker punta al disco grande» non vuol
+  dire «le immagini vanno sul disco grande»: lo stack completo pesa ~25–30 GB di immagini e il pull ha
+  saturato la root del nodo Z620 (finding #40, 20/12/2026). Prima di ogni `pull` su un nodo nuovo:
+  `docker info` (driver-type) + `df -h` del filesystem che ospita davvero il content store.
