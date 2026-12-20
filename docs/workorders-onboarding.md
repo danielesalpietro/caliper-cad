@@ -87,7 +87,7 @@ supervisionata dalla sessione "Supervisor Caliper-CAD".
    d. Deploy: `docker compose -f docker-compose.yml -f docker-compose.ghcr.yml pull` e `up -d`; build
       locale di caliper-flowise (ops/docker/flowise/Dockerfile). Prima del `pull`: `docker info`
       (driver-type) e `df -h` del filesystem del content store reale contro ~25–30 GB di immagini
-      (finding #40). Prima di `up`: `docker ps` e porte in ascolto, confrontati con l'assegnazione di hpc. Rollback: `docker compose ... down` (MAI `-v`, MAI
+      (finding #40). Prima di `up`: `docker ps`, `docker volume ls` (volumi `caliper_*` preesistenti = stato di un run vecchio, si decide prima) e porte in ascolto, confrontati con l'assegnazione di hpc. Rollback: `docker compose ... down` (MAI `-v`, MAI
       container non CALIPER).
    e. Smoke di ogni servizio; verifiche di isolamento attive come in M7 (rete bloccata da
       verifier-executor, POST al socket-proxy rifiutata, path traversal su /gauge-check rifiutato).

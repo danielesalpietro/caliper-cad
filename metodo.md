@@ -80,6 +80,10 @@ Regole d'uso:
 - [ ] **Nodo nuovo, prima di ogni `docker pull`/`build`:** `docker info` (driver-type: con l'image store di
       containerd le immagini stanno nella root di containerd, non in `data-root`) e `df -h` del filesystem che
       ospita davvero il content store, confrontati con la dimensione delle immagini (finding #40).
+- [ ] **Nodo nuovo, prima di ogni `up`:** `docker volume ls` (e `docker network ls`): un volume con lo stesso
+      nome di progetto viene riusato in silenzio, con lo stato di un run precedente (DB Flowise, punti Qdrant).
+      Se esiste, si decide prima: riuso dichiarato o nome di progetto nuovo; mai cancellare ciò che non è tuo
+      (WO-M8.0, 21/12/2026).
 - [ ] **Run a pagamento:** G-PAY, checklist `docs/runbook_runpod.md` §0.4 compilata e OK dell'utente in
       sessione; regola di costo (blocco → harvest + stop).
 - [ ] Nessun segreto in chat, argv, commit o log versionati.
