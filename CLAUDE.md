@@ -68,7 +68,7 @@ Origine di ciascuna in `docs/governance.md` §2.
 | Sistema | Ruolo / vincoli |
 |---|---|
 | **Pod RunPod** | Bring-up M6; immagine di riferimento build- e boot-validata `ghcr.io/danielesalpietro/caliper-pod:git-fe90a0b`. A pagamento: G-PAY, regola di costo. Accensione e spesa le decide l'utente. Procedura: `docs/runbook_runpod.md`, `ops/runpod/README.md` |
-| **Z8** (HP Z8 G4) | Topologia Docker reale (M7, M7+; in M7 con RTX 3090, fonte `docs/report_m7_run0.md`). GPU attuale da verificare prima del prossimo run ⚪: a dicembre 2026 il progetto catapult-v2 riporta sulla Z8 una RTX PRO 4000 e la Z8 dedicata a quel progetto. **Macchina condivisa** con altri progetti: verificare sempre le porte già occupate (`docker ps`) prima di avviare lo stack; porte host parametrizzate (`QDRANT_PORT`, `QDRANT_GRPC_PORT`, `OLLAMA_PORT`, `FLOWISE_PORT`, PR #38). Owner: sessione `hpc`; dal 13/12/2026 dedicata a catapult-v2 (fonte: `CLAUDE.md` di quel repo ⚪, da confermare): **ogni uso da parte di CALIPER richiede il GO dell'utente e di `hpc`** (`docs/governance.md` §5.1) |
+| **POD AI** (D13, 20/12/2026) | Due nodi: **Z8 G4** (RTX PRO 4000) e **Z620** (RTX 5060 Ti 16 GB). CALIPER si testa su **uno dei due**, in una **finestra concessa da `hpc`**. `hpc` è owner del POD AI, responsabile del deploy di nuovi container e della contesa delle GPU tra progetti, e fornisce la configurazione attuale dei nodi (richiesta in corso). Nessun deploy, avvio o arresto di container CALIPER senza il GO diretto di `hpc`. Nodi condivisi: verificare sempre le porte occupate (`docker ps`); porte host parametrizzate (`QDRANT_PORT`, `QDRANT_GRPC_PORT`, `OLLAMA_PORT`, `FLOWISE_PORT`, PR #38). La Z8 ospitava la topologia Docker di M7/M7+ (allora con RTX 3090, `docs/report_m7_run0.md`): i numeri di M7 **non** si trasferiscono al nuovo nodo (direttiva 2). Da catapult-v2 ⚪: in caso di contesa catapult ha la precedenza su tutte le GPU (regola da confermare con `hpc`) |
 | **GitHub** | `develop` è il branch principale; CI: `regression.yml` (verify), `publish-images.yml` (GHCR, tag `:git-<shortsha>`), `pod-boot-smoke.yml` (gate boot) |
 | **Segreti** | solo env/Secrets: RunPod Secrets, `/workspace/.caliper_env` sul pod, `.env` locale (mai committato; modello in `.env.example`) |
 | **Flag `.env`** | `PUBLIC_ACCESS` (0.0.0.0/127.0.0.1 per Flowise e Open WebUI), `PROMPT_TO_PART_MODE` (RW/RO, 403 anche lato server in RO) |
@@ -117,8 +117,8 @@ nomina un gate ne ripete la definizione (`docs/governance.md` §4).
   `CHANGELOG.md` §M7+.
 - **Post-beta.1** (26/08/2026, PR #38): porte host parametrizzate, `restart: unless-stopped` uniforme —
   fonte `CHANGELOG.md` §Unreleased.
-- **Decisioni aperte** D7–D13 (modello L2.5, barriera `apply_preset`, `CALIPER_CPU_LIMIT_S`, #35, #36, N casi
-  storici di M8, macchina per lo stack): `docs/governance.md` §7.2.
+- **Decisioni aperte** D7–D12 (modello L2.5, barriera `apply_preset`, `CALIPER_CPU_LIMIT_S`, #35, #36, N casi
+  storici di M8): `docs/governance.md` §7.2. Decisa D13 (20/12/2026): test sul POD AI in una finestra di `hpc`.
 
 ## 8. Mappa dei documenti — leggi PRIMA di toccare
 

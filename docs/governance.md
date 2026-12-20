@@ -95,11 +95,14 @@ Validi per tutti i WO. Ogni report che nomina un gate **ne ripete la definizione
 - **Revisore di coerenza:** sessione separata, sola lettura, dopo ogni milestone o ondata di WO; esito in
   `docs/revisioni/revisione-AAAA-MM-GG.md`.
 - **Owner esterni delle risorse:** danno il GO sulle loro risorse **direttamente all'esecutore**:
-  - **Z8** (HP Z8 G4, macchina condivisa con altri progetti dell'homelab): secondo `CLAUDE.md` di
-    `catapult-v2-reverse-engineering-lab` (letto il 20/12/2026) l'owner è la sessione `hpc` e dal
-    13/12/2026 la Z8 è **dedicata a catapult-v2** per decisione dell'utente ⚪ (fonte esterna, da
-    confermare con l'utente). Prima di ogni uso della Z8 da parte di CALIPER: GO dell'utente e di `hpc`;
-    prima di occupare porte o risorse si verifica `docker ps`.
+  - **POD AI** (decisione dell'utente del 20/12/2026, D13): due nodi, **Z8 G4** (RTX PRO 4000) e **Z620**
+    (RTX 5060 Ti 16 GB). CALIPER si testa su **uno dei due nodi**, in una **finestra concessa da `hpc`**.
+    `hpc` è owner del POD AI ed è responsabile del **deploy di nuovi container** e della **contesa delle
+    GPU** tra progetti e repo; fornisce la configurazione attuale dei nodi. Ogni deploy, avvio o arresto di
+    container CALIPER sul POD AI richiede il GO di `hpc` dato direttamente all'esecutore (o il deploy lo fa
+    `hpc`), più l'OK dell'utente per ciò che costa. Prima di occupare porte o risorse si verifica `docker ps`.
+    Da catapult-v2 (⚪, fonte esterna): la Z8 è dedicata a quel progetto dal 13/12/2026 e, in caso di
+    contesa, catapult ha la precedenza su tutte le GPU; la regola attuale la conferma `hpc`.
   - **RunPod**: l'utente (spesa e accensione dei pod).
   - **Misure fisiche e casi storici L6**: l'utente e Fabrizio (citato in #20), raggiungibile solo tramite
     l'utente.
@@ -183,6 +186,7 @@ La sede doppia è voluta (D2, 20/12/2026): **fino a M7** report e logbook stanno
 | D4 | Issue di supervisione fissa al posto di #18 | 20/12/2026 | idem |
 | D5 | Etichette di fonte, anche retroattive | 20/12/2026 | idem |
 | D6 | Coda «Debito tecnico e rischi noti» in PR e issue di finding | 20/12/2026 | idem |
+| D13 | Lo stack CALIPER si testa su uno dei due nodi del POD AI (Z8 G4 con RTX PRO 4000, Z620 con RTX 5060 Ti 16 GB), in una finestra chiesta a `hpc`, che è responsabile del deploy di nuovi container e della contesa delle GPU e fornisce la configurazione dei nodi | 20/12/2026 | §5.1; richiesta a `hpc` in corso |
 
 Le scelte esplicite precedenti restano valide e tracciate nella loro sede: nessun controllo di accesso su
 `/api/generate` per accelerare (#35, 25/08/2026); dashboard mai gated da `PUBLIC_ACCESS` (`CLAUDE.md` §1).
@@ -197,6 +201,4 @@ Le scelte esplicite precedenti restano valide e tracciate nella loro sede: nessu
 | D10 | Controllo di accesso per `/api/generate` | rinviato per scelta esplicita | #35 |
 | D11 | Generalizzazione del dominio geometrico (un solo `operation.type`, preset `defined: false`) | review a 360° da fare con l'utente | #36 |
 | D12 | N casi storici da registrare nello schema L6 per chiudere M8 | da decidere con l'utente | #20 |
-| D13 | Dove gira lo stack CALIPER da M8, visto che la Z8 è dedicata a catapult-v2 dal 13/12/2026 (⚪, fonte esterna) | confermare con l'utente e `hpc`: Z8 con finestre concordate, altra macchina, o pod RunPod | §5.1 |
-
 Ogni decisione aperta avrà una issue con label `decisione-utente` (fase F4).

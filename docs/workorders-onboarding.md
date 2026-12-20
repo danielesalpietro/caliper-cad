@@ -127,11 +127,11 @@ supervisionata dalla sessione "Supervisor Caliper-CAD". La stampa e la misura le
 5) Passi:
    a. Scelta dei pezzi e del protocollo di misura con l'utente (cosa si misura, con che strumento, quante
       ripetizioni) PRIMA di stampare — rollback: nessuno.
-   b. G-code con lo stack (slicer-watcher / PrusaSlicer). Sulla Z8 solo con il GO dell'utente e di hpc
-      (dal 13/12/2026 dedicata a catapult-v2, docs/governance.md §5.1); verificare prima porte e servizi
-      (docker ps). In alternativa il G-code si produce su un'altra macchina con lo stesso profilo
-      config/prusaslicer/caliper-pla.ini, dichiarandolo — rollback: nessuno stato cambiato oltre ai file
-      prodotti.
+   b. G-code con lo stack (slicer-watcher / PrusaSlicer) sul nodo del POD AI concesso da hpc, nella sua
+      finestra e con il suo GO diretto (decisione D13, docs/governance.md §5.1); deploy dei container
+      secondo le regole di hpc; verificare prima porte e servizi (docker ps). Profilo:
+      config/prusaslicer/caliper-pla.ini — rollback: arresto dei container CALIPER avviati, nessun altro
+      stato cambiato oltre ai file prodotti.
    c. Stampa e misura (utente) — 📐; registrazione validata — rollback: rimozione del file.
    d. Tabella di concordanza nel report e voce nel logbook.
 6) Consegne: casi L6 del lotto, report/m8-concordanza.md (protocollo, misure 📐, tabella, discordanze),

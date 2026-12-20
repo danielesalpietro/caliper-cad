@@ -16,6 +16,7 @@ M8  WO-M8.1 schema L6 + validatore ──► WO-M8.2 bootstrap storico (utente/F
 
 Trasversale: piano di adeguamento (F1–F6, `piano_adeguamento_metodo.md`), WO-ADG.6 fonti retroattive
 Decisioni aperte che pesano su M8: D12 (N casi storici); su lavori successivi: D7, D9, D10 (#35), D11 (#36)
+Prerequisito infrastrutturale (D13): finestra su un nodo del POD AI concessa da hpc, per WO-M8.3 e per ogni run vivo
 ```
 
 ## Milestone

@@ -49,4 +49,6 @@ per i gate: [`governance.md`](governance.md) §4; per le fonti: [`../metodo.md`]
 | **P1–P7** | Proposte alternative della review tecnica |
 | **Rischio #n** | Registro dei rischi dell'architettura (`architettura-prototipo-mesh-llm.md` §Rischi e revisioni) |
 | **D<n>** | Decisione dell'utente, decisa o aperta (`governance.md` §7) |
-| **Z8** | HP Z8 G4 dell'homelab, condivisa con altri progetti: ci ha girato la topologia Docker di M7/M7+; porte, GPU e disponibilità da verificare prima dell'uso |
+| **POD AI** | Insieme di due nodi GPU dell'homelab gestito da `hpc`: Z8 G4 (RTX PRO 4000) e Z620 (RTX 5060 Ti 16 GB). CALIPER ci si testa in finestre concesse da `hpc` (D13) |
+| **Z8** | HP Z8 G4, nodo del POD AI, condiviso con altri progetti: ci ha girato la topologia Docker di M7/M7+ (allora con RTX 3090) |
+| **`hpc`** | Sessione owner del POD AI: concede le finestre, fa o autorizza il deploy dei container, arbitra la contesa delle GPU |
