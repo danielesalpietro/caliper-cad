@@ -1,6 +1,6 @@
 # Report WO-M8.0 — bring-up dello stack sul nodo Z620 del POD AI
 
-> **Fa fede** sui fatti di WO-M8.0. Stato: **in corso**. Fatti: stack, smoke, isolamento, budget e prove senza GPT (c, d).
+> **Fa fede** sui fatti di WO-M8.0. Stato: **in corso**. Fatti: stack, smoke, isolamento, budget e prove senza GPT (c, d), TC-E2E-1, 4 e 7.
 > Mancano TC-E2E-1..7 (G-PAY, OK dell'utente) e la mappatura finale delle porte. Aggiornato al 21/12/2026.
 > Dettaglio cronologico: [`../logbook/2026-12-20-wo-m8-0-bringup-z620.md`](../logbook/2026-12-20-wo-m8-0-bringup-z620.md),
 > [`../logbook/2026-12-21-wo-m8-0-bringup-z620.md`](../logbook/2026-12-21-wo-m8-0-bringup-z620.md).
@@ -57,7 +57,10 @@ Fingerprint completo: [`../runs/20261221-001605-m8-sweep/env_fingerprint.txt`](.
 | Budget CPU rimisurati | vedi sotto | 🟢 |
 | Limiti e timeout effettivi (prova d) | executor: `RLIMIT_AS` 16384 MB, stack 2 MB, CPU 10/345 s; watcher 210 s (default), HTTP del verifier 200 s, orchestratore 220 s (codice): catena invertita come in #43; `README.md` dichiara 2 GB di `RLIMIT_AS`, l'effettivo è 16 GB | 🟢 |
 | Normalizzazione L2.5 di «foro Ø8 con gioco» (prova c) | 3/3 `feature: "hole"`, `tolerance` 0, `tolerance_type` vuoto: `clearance_fit` irraggiungibile, conferma di #44 (chiamata Flowise diretta dal container dashboard, RO non toccato) | 🟢 |
-| TC-E2E-1..7 | **non eseguiti** (G-PAY) | — |
+| E2E-1 — L2.5 dal vivo | PASS 3/3: `{thread, M6, pitch 1, tolerance 0.3}`, `tolerance_type`/`measured_as` vuoti (identico a M7) | 🟢 |
+| E2E-4 — foro liscio Ø7, bypass L2 | PASS: `/verify` PASS, GO e NO-GO 0,0 mm³; NO-GO senza interferenza → FAIL finale per C2 (regola letta nel codice ⚪) | 🟢 |
+| E2E-7 — TIMEOUT strutturato | PASS: `TIMEOUT` via HTTP a 5,1 s con `preflight_diagnostics` e `last_checkpoint` (step 0/21); override rimosso e verificato | 🟢 |
+| E2E-2, E2E-3 (GPT) ed E2E-5, E2E-6 (dipendono dai loro record) | **non eseguiti**: OK dell'utente dato, manca la `OPENAI_API_KEY` sul nodo | — |
 
 ### Budget CPU (passo f, E2E-8 sul Z620) 🟢
 
@@ -101,7 +104,7 @@ stati un budget largo ma non misurato.
 
 ## Debito tecnico e rischi noti
 
-- TC-E2E-1..7 non eseguiti: servono l'OK dell'utente (G-PAY) e la `OPENAI_API_KEY` nel `.env` del nodo,
+- TC-E2E-2, 3, 5, 6 non eseguiti: OK dell'utente dato (21/12), manca la `OPENAI_API_KEY` nel `.env` del nodo,
   inserita dall'utente.
 - Immagini di terzi non pinnate (`ollama:latest`, `open-webui:main`, `qdrant:latest`,
   `docker-socket-proxy:latest`, `prusacli:latest`).
