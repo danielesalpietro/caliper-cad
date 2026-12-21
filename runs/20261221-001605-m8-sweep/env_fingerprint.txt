@@ -1,0 +1,26 @@
+date_utc: 2026-12-21T00:16:05+00:00
+kernel: 6.8.0-151-generic
+nproc_host: 12
+CPU(s):                                  12
+Model name:                              Intel(R) Xeon(R) CPU E5-2630 0 @ 2.30GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+CPU(s) scaling MHz:                      56%
+CPU max MHz:                             2800.0000
+CPU min MHz:                             1200.0000
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-11
+governor: schedutil
+               total        used        free      shared  buff/cache   available
+Mem:              62           8           0           0          54          53
+Docker version 29.10.0, build fdd4b8e
+Docker Compose version v5.8.0
+container nproc: 12
+container cpu.max: max 100000
+container affinity: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+image: ghcr.io/danielesalpietro/caliper-verifier-executor:git-f53d3e7
+loadavg_before: 0.06 0.46 0.88 1/904 1062347
+<altro container> Up About an hour
+<altro container> Up About an hour
+loadavg_after: 4.35 2.19 1.47 1/833 1063663

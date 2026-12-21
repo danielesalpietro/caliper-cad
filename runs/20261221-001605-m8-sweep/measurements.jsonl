@@ -1,0 +1,9 @@
+{"kind": "BASE", "rep": 1, "rc": 0, "wall_s": 4.099, "user_s": 5.43, "sys_s": 0.471, "cpu_s": 5.901, "maxrss_mb": 498.5, "export_ok": true, "error": null}
+{"kind": "GO", "rep": 1, "rc": 0, "wall_s": 44.875, "user_s": 226.897, "sys_s": 1.231, "cpu_s": 228.128, "maxrss_mb": 563.3, "status": "PASS", "interference_mm3": 0.305925, "error": null}
+{"kind": "NOGO", "rep": 1, "rc": 0, "wall_s": 5.317, "user_s": 16.689, "sys_s": 0.38, "cpu_s": 17.069, "maxrss_mb": 528.7, "status": "FAIL", "interference_mm3": 20.158069, "error": null}
+{"kind": "BASE", "rep": 2, "rc": 0, "wall_s": 3.879, "user_s": 5.226, "sys_s": 0.423, "cpu_s": 5.649, "maxrss_mb": 499.8, "export_ok": true, "error": null}
+{"kind": "GO", "rep": 2, "rc": 0, "wall_s": 44.969, "user_s": 226.947, "sys_s": 1.315, "cpu_s": 228.262, "maxrss_mb": 559.5, "status": "PASS", "interference_mm3": 0.305925, "error": null}
+{"kind": "NOGO", "rep": 2, "rc": 0, "wall_s": 5.237, "user_s": 16.636, "sys_s": 0.421, "cpu_s": 17.057, "maxrss_mb": 528.9, "status": "FAIL", "interference_mm3": 20.158069, "error": null}
+{"kind": "BASE", "rep": 3, "rc": 0, "wall_s": 3.879, "user_s": 5.247, "sys_s": 0.439, "cpu_s": 5.686, "maxrss_mb": 498.2, "export_ok": true, "error": null}
+{"kind": "GO", "rep": 3, "rc": 0, "wall_s": 44.56, "user_s": 226.379, "sys_s": 1.381, "cpu_s": 227.76, "maxrss_mb": 562.6, "status": "PASS", "interference_mm3": 0.305925, "error": null}
+{"kind": "NOGO", "rep": 3, "rc": 0, "wall_s": 5.272, "user_s": 16.651, "sys_s": 0.4, "cpu_s": 17.051, "maxrss_mb": 530.8, "status": "FAIL", "interference_mm3": 20.158069, "error": null}
