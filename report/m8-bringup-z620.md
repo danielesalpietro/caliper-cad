@@ -1,6 +1,6 @@
 # Report WO-M8.0 — bring-up dello stack sul nodo Z620 del POD AI
 
-> **Fa fede** sui fatti di WO-M8.0. Stato: **in corso**. Fatti: stack, smoke, isolamento e budget.
+> **Fa fede** sui fatti di WO-M8.0. Stato: **in corso**. Fatti: stack, smoke, isolamento, budget e prove senza GPT (c, d).
 > Mancano TC-E2E-1..7 (G-PAY, OK dell'utente) e la mappatura finale delle porte. Aggiornato al 21/12/2026.
 > Dettaglio cronologico: [`../logbook/2026-12-20-wo-m8-0-bringup-z620.md`](../logbook/2026-12-20-wo-m8-0-bringup-z620.md),
 > [`../logbook/2026-12-21-wo-m8-0-bringup-z620.md`](../logbook/2026-12-21-wo-m8-0-bringup-z620.md).
@@ -55,6 +55,8 @@ Fingerprint completo: [`../runs/20261221-001605-m8-sweep/env_fingerprint.txt`](.
 | Isolamento 3 — traversal su `/gauge-check` | rifiutato: `path fuori dalla radice consentita (/models)` | 🟢 |
 | Bootstrap Flowise da zero | register 201 → API key → 3 chatflow importati → secondo giro idempotente; credential OpenAI saltata (chiave assente) | 🟢 |
 | Budget CPU rimisurati | vedi sotto | 🟢 |
+| Limiti e timeout effettivi (prova d) | executor: `RLIMIT_AS` 16384 MB, stack 2 MB, CPU 10/345 s; watcher 210 s (default), HTTP del verifier 200 s, orchestratore 220 s (codice): catena invertita come in #43; `README.md` dichiara 2 GB di `RLIMIT_AS`, l'effettivo è 16 GB | 🟢 |
+| Normalizzazione L2.5 di «foro Ø8 con gioco» (prova c) | 3/3 `feature: "hole"`, `tolerance` 0, `tolerance_type` vuoto: `clearance_fit` irraggiungibile, conferma di #44 (chiamata Flowise diretta dal container dashboard, RO non toccato) | 🟢 |
 | TC-E2E-1..7 | **non eseguiti** (G-PAY) | — |
 
 ### Budget CPU (passo f, E2E-8 sul Z620) 🟢
@@ -108,5 +110,9 @@ stati un budget largo ma non misurato.
 - #40 (store containerd su `/`): risolto sul nodo da `hpc`; resta la voce di checklist.
 - #41 (volumi M7 preesistenti riusati, `.env` di M7 con chiavi a permessi larghi): decisione dell'utente con
   `hpc` su permessi e rotazione.
+- #43 confermato dal vivo (watcher 210 s > HTTP 200 s): non scatta oggi (GO ~45 s di wall), fix da decidere.
+- #44 confermato dal vivo: da prompt non si arriva a `clearance_fit`.
+- `README.md` §8 dichiara `RLIMIT_AS` a 2 GB per job; il compose lo porta a 16 GB: documentazione da
+  allineare (fuori ambito del WO).
 - `name: caliper` fisso nel compose: ogni deploy successivo sulla stessa macchina collide con lo stato
   precedente, salvo override del nome di progetto.
