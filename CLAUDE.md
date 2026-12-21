@@ -19,7 +19,7 @@ generazione codice CadQuery (L2, ChatOpenAI) → esecuzione isolata → collaudo
 `README.md` e `docs/architettura-prototipo-mesh-llm.md`; termini in `docs/glossario.md`.
 
 - **Repo pubblico**, con release: ciò che entra qui è pubblicato.
-- **Fase:** M1–M7 e M7+ «Prompt to Part» chiuse (dettaglio: `docs/logbook.md` §Milestone e stato,
+- **Fase:** M1–M7 e M7+ «Prompt to Part» chiuse, tranne M3 chiusa solo in parte (issue #4 aperta, `docs/roadmap.md`) (dettaglio: `docs/logbook.md` §Milestone e stato,
   `CHANGELOG.md`). Prima release `v0.1.0-beta.1` (26/08/2026). **Prossima: M8** (schema L6 + primo loop
   fisico, #20), con i WO in `docs/roadmap.md`. Progetto fermo dal 31/08/2026 al 20/12/2026: i prompt di M8
   sono stati rigenerati il 20/12/2026.
@@ -116,7 +116,7 @@ nomina un gate ne ripete la definizione (`docs/governance.md` §4).
   G-code — fonte `docs/report_m7_run0.md`, `docs/logbook_fase7.md`.
 - **M7+** (25/08/2026): «Prompt to Part» (`services/dashboard/static/prompt-to-part.html`) — fonte
   `CHANGELOG.md` §M7+.
-- **Post-beta.1** (26/08/2026, PR #38): porte host parametrizzate, `restart: unless-stopped` uniforme —
+- **Post-beta.1** (PR #38, merge 31/08/2026): porte host parametrizzate, `restart: unless-stopped` uniforme —
   fonte `CHANGELOG.md` §Unreleased.
 - **Decisioni aperte** D7–D12 (modello L2.5, barriera `apply_preset`, `CALIPER_CPU_LIMIT_S`, #35, #36, N casi
   storici di M8): `docs/governance.md` §7.2. Decisa D13 (20/12/2026): test sul POD AI in una finestra di `hpc`.
