@@ -29,7 +29,7 @@ container sulla Z8 dopo un riavvio dell'host. PR
   (nessuna ragione documentata), contro `unless-stopped` di tutti gli
   altri. Effetto pratico: dopo un `docker compose stop`/`down` seguito
   da un riavvio della macchina, Flowise ripartiva da solo mentre gli
-  altri 10 servizi (fermati nella stessa operazione) restavano giù —
+  altri 9 servizi (fermati nella stessa operazione) restavano giù —
   uno stato "metà su" non voluto. Uniformato a `unless-stopped`.
 
 ## [v0.1.0-beta.1] — 2026-08-26

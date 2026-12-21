@@ -369,3 +369,28 @@ Tutte le PR vanno sul branch di sessione e le mergia l'utente.
    pod/compose, §1.2 catena dei timeout, §1.3 `clearance_fit` in L2.5,
    §1.4 pinning delle immagini. Decisione dell'utente: chiudere o
    ripianificare la #4 (sketch_first).
+
+---
+
+## 7. Esito della revisione del Supervisor (2026-12-21)
+
+- Piano A–E approvato con condizioni:
+  - A va fatta dopo il merge di `claude/adeguamento-f1` e rebasata su quel branch;
+  - E coincide con il loro F2, quindi resta un solo strumento: `verify_docs.py`;
+  - C si può fare subito, D per ultima.
+- §1.1–§1.3 confermati e aperti come issue `finding`:
+  [#42](https://github.com/danielesalpietro/caliper-cad/issues/42) (`baseUrl` pod/compose),
+  [#43](https://github.com/danielesalpietro/caliper-cad/issues/43) (catena dei timeout),
+  [#44](https://github.com/danielesalpietro/caliper-cad/issues/44) (`clearance_fit` in L2.5).
+  Le opzioni di fix sono elencate e non scelte: decide l'utente.
+- I documenti di governance appartengono al Supervisor e li aggiorna lui:
+  `CLAUDE.md`, `docs/governance.md`, `metodo.md`, `docs/roadmap.md`,
+  `docs/workorders-onboarding.md`, `docs/glossario.md`. Le correzioni C1–C2
+  del §2.2 sono già applicate su `claude/adeguamento-f1` (`7d09766`).
+- Le correzioni puramente fattuali sono applicate subito, nella PR di questo
+  branch: R6 (parte #5), R7, R10, R12, I2, I4, L1–L4, L8, O10 (README dei
+  calibri), O12, O14, più il link rotto di `bozza_commento_issue18_run1.md`.
+- **In attesa dell'osservazione dal vivo** (WO-M8.0 sul nodo Z620, report in
+  `report/`):
+  - README §8/§9: R1, R2, R3, R4, R8, R9, R11;
+  - sintesi M6/M7: L5, L6, L7.

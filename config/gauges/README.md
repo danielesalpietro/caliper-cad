@@ -95,6 +95,14 @@ modalità sweep elicoidale contro un foro filettato nominale sintetico
 pipeline L2** (fuori scope di M1/M2, riguarda M3 — "pipeline
 sketch-first → compilazione → collaudo").
 
+*[agg. 2026-12-21]* Verificato poi anche contro fori filettati prodotti
+dalla pipeline: dal compilatore in M3 (`verify_sketch_compiler_thread.py`,
+`docs/logbook_fase3.md`) e da una generazione L2 reale dal vivo in M6
+(E2E-2 su RunPod, `docs/logbook_fase6.md`) e M7 (E2E-2 in Docker,
+`docs/logbook_fase7.md`): GO 0.305925 mm³ → PASS, NO-GO 20.158069 mm³ →
+FAIL, numeri identici nei tre ambienti. Il campo `verification_status`
+in `manifest.json` non è ancora aggiornato.
+
 `pin_D8_clearance`: verificato staticamente allo script (validità,
 bbox, volume) e, tramite `gauge_check.py` in modalità
 `static_interference` e `sweep`, contro un mozzo di controllo sintetico

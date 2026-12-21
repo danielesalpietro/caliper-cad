@@ -265,7 +265,8 @@ metric thread feature class:
   the embedded text. **Not yet done:** no live Ollama/Qdrant instance
   and no real Livello 6 dataset in the sandboxes this was built in —
   verified against on-disk fixtures and `py_compile`, not run end-to-end
-  — see open issue [#5](https://github.com/danielesalpietro/caliper-cad/issues/5).
+  — see issue [#5](https://github.com/danielesalpietro/caliper-cad/issues/5)
+  (closed; live run done in M6/M7).
 
 - **Review tecnica + piano di recupero (post-M4):** a read-only critical
   review of the whole project
@@ -336,8 +337,8 @@ metric thread feature class:
   authentication or rate limit on a publicly reachable page — tracked
   as [issue #35](https://github.com/danielesalpietro/caliper-cad/issues/35).
 
-The verification scripts accumulated across M1–M5 (14 through M4, 21
-after M5) run automatically on every push/PR via
+The verification scripts accumulated across M1–M6 (14 through M4, 21
+after M5, 22 today) run automatically on every push/PR via
 [`.github/workflows/regression.yml`](.github/workflows/regression.yml).
 
 No ground-truth dataset (Livello 6) has been collected yet and no
@@ -495,16 +496,16 @@ final repository name may differ.
 
 ## License
 
-TBD.
+MIT — see [`LICENSE`](LICENSE).
 
 ## Contributing
 
-Open for code contributions on the current milestone (M4, closing the
-retrieval loop — see [`docs/logbook.md`](docs/logbook.md) and issue
-[#5](https://github.com/danielesalpietro/caliper-cad/issues/5)) and on
+Open for code contributions on the current milestone (M8, Livello 6
+bootstrap and first physical loop — see [`docs/logbook.md`](docs/logbook.md)
+and issue [#20](https://github.com/danielesalpietro/caliper-cad/issues/20)) and on
 the open questions above. Before opening a PR, read
 [`docs/logbook.md`](docs/logbook.md)'s "Processo di handoff e CI"
-section — every change should keep the 12+ verification scripts in
+section — every change should keep the 22 verification scripts in
 [`.github/workflows/regression.yml`](.github/workflows/regression.yml)
 green, and add new ones for new behavior rather than leaving them only
 manually runnable.
