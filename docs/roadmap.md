@@ -57,4 +57,5 @@ diversi, stesso schema). WO-M8.1 non dipende da nessuna istanza viva.
 | Adeguamento F2 | `.gitattributes`, hook pre-commit, `04_check_docs.sh`, `.gitignore`, label, modello di PR; poi impostazioni GitHub (utente) | da avviare |
 | Adeguamento F4 | issue di supervisione fissa, sub-issue di M8, issue `decisione-utente` | dopo il merge di F1 |
 | WO-ADG.6 | etichette di fonte retroattive sui report storici (D5) | dopo il merge di F1 |
+| WO-QRNG.1 | controllo GO/NO-GO di interferenza su staffa e dima di un progetto esterno (Forge-QRNG-PCIe-card), su STEP forniti da quel progetto; esito come commento sulla loro issue, niente push sul loro repo. Tocca #44 (`clearance_fit` irraggiungibile da prompt) | proposto; issue da aprire (utente); dopo la chiusura di WO-M8.0 e la consegna degli STEP |
 | Adeguamento F5 | revisione di coerenza | per ultima |
