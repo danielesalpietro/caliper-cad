@@ -394,3 +394,27 @@ Tutte le PR vanno sul branch di sessione e le mergia l'utente.
   `report/`):
   - README §8/§9: R1, R2, R3, R4, R8, R9, R11;
   - sintesi M6/M7: L5, L6, L7.
+
+### 7.1 Esiti di WO-M8.0 applicati (2026-12-21)
+
+Fonte: `report/m8-bringup-z620.md` sul branch `claude/wo-m8-0-bringup-z620` (`dd58460`, `80cbc49`).
+
+- **R2** (README §8): `RLIMIT_AS` è 16 GB, misurato nel container; picco RSS ~0,56 GB.
+- **R1** (README §9): la procedura validata è il bootstrap
+  (`flowise_bootstrap.py` → `flowise-init` → di nuovo il bootstrap). È stata
+  eseguita in M7, compresa la credential, e in WO-M8.0 da zero, senza credential
+  perché mancava la chiave. Il percorso manuale è dichiarato **non provato**.
+  Aggiunto anche l'avviso sui volumi riusati (`COMPOSE_PROJECT_NAME`), dopo
+  l'incidente del bootstrap in WO-M8.0.
+- Applicate anche:
+  - **R3**, **R4**: tolti due punti superati da «What's not automated yet»;
+  - **R8**: righe `flowise-init` e `slicer-watcher`, e immagine Flowise patchata;
+  - **R9**: URL di Prompt to Part;
+  - **R11**: un solo numero per il pull delle immagini.
+- **L5** (README, logbook): per C2 il FAIL finale è verificato nel codice, non
+  eseguito attraverso il loop, ed è riconfermato così in WO-M8.0.
+- **L6** (README): riserva su E2E-3.
+- Correzione al §2.6, punto O14: `FLOWISE_USERNAME`/`FLOWISE_PASSWORD` sono inerti
+  per Flowise ma **le legge `flowise_bootstrap.py`**. Il commento in
+  `.env.example` è stato corretto di conseguenza.
+- Restano da fare: **L7** e il `verification_status` del manifest dei calibri.

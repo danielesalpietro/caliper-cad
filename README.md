@@ -297,7 +297,11 @@ metric thread feature class:
 - **M6 (merged):** the first live end-to-end run of the whole pipeline
   — L2.5 (Ollama) → L2 (GPT) → `/verify` → `/gauge-check` GO/NO-GO →
   retry loop → virtual memory (Qdrant) — on a RunPod pod (native
-  processes, no Docker-in-Docker available there). 9/9 test cases run;
+  processes, no Docker-in-Docker available there). 9/9 test cases run
+  (two with stated reserves: E2E-3 passed on the retry-loop mechanics
+  only, its FAIL came from a CPU budget rather than from geometry; for
+  E2E-4 the final C2 FAIL was checked in the code, not run through the
+  loop);
   a SIGSEGV in the executor was root-caused (native thread pools sized
   on *visible* CPU count, not the real cgroup quota) and fixed. Details
   in [`docs/logbook_fase6.md`](docs/logbook_fase6.md).
@@ -366,7 +370,8 @@ versioned chatflow.
 
 | Service | Role | Image | Size |
 |---|---|---|---|
-| `flowise` | execution engine — input, specification normalization, generation, consultive retrieval (Livelli 1, 2.5, 2, 7) | `flowiseai/flowise` | ~950 MB |
+| `flowise` | execution engine — input, specification normalization, generation, consultive retrieval (Livelli 1, 2.5, 2, 7) | built locally on `flowiseai/flowise:3.1.4`, patched (`ops/docker/flowise/`) | ~950 MB |
+| `flowise-init` | one-shot job: imports the versioned chatflows into Flowise (idempotent, `restart: "no"`) | `python:3.11-slim` | — |
 | `ollama` | local model runtime for the retrieval agent (embedding + chat) | `ollama/ollama` | ~4 GB + models |
 | `qdrant` | vector store for the retrieval agent | `qdrant/qdrant` | ~75 MB |
 | `stream-agent` | retrieval/grounding agent (Livello 7) — adapted from [NORTHSTREAM](https://github.com/danielesalpietro/NORTHSTREAM): indexes the frozen dataset from disk instead of consuming a Kafka stream. **[M4]** Also indexes the virtual gauging log (`retry_log.jsonl`) into a second, separate Qdrant collection — physical and virtual results are never merged, and every retrieved record carries an explicit `source: physical\|virtual` | built locally | ~300 MB |
@@ -375,7 +380,8 @@ versioned chatflow.
 | `open-webui` | chat interface to query the grounded dataset | `ghcr.io/open-webui/open-webui` | ~1.4 GB |
 | `dashboard` | entry point to the stack — per-service status (server-side health checks) and read-only logs, ordered by pipeline level; no start/stop/restart by design (see Networking below) | built locally | ~150 MB |
 | `docker-socket-proxy` | the only container that touches `/var/run/docker.sock`, scoped to `CONTAINERS=1`, `LOGS=1`, `POST=0` — list/inspect/logs only, every write action (start/stop/restart/exec/create/delete) rejected regardless of caller | `tecnativa/docker-socket-proxy` | ~15 MB |
-| `prusaslicer` | slicing (Livello 4) — CLI-only, invoked on demand, not a running service; see [prusaslicer-cli-docker](https://github.com/danielesalpietro/prusaslicer-cli-docker) | `billa05/prusacli` | 366 MB |
+| `prusaslicer` | slicing (Livello 4) — CLI-only, invoked on demand, not a running service (entrypoint `/app/prusa-slicer`, mounts verified in M7); see [prusaslicer-cli-docker](https://github.com/danielesalpietro/prusaslicer-cli-docker) | `billa05/prusacli` | 366 MB |
+| `slicer-watcher` | same PrusaSlicer binary as a persistent job-queue worker for Prompt to Part (`ops/docker/prusaslicer/watch.sh`); `network_mode: none`, talks to `dashboard` only through a shared volume | `billa05/prusacli` | (same image) |
 
 **Networking.** Services that genuinely need to reach each other
 (`flowise`, `stream-agent`, `open-webui`, `ollama`, `qdrant`, `verifier`)
@@ -402,7 +408,11 @@ extracted/running), dominated by `ollama`, `open-webui`, and
 `verifier-executor` (CadQuery/OCP/VTK, ~2.8 GB). RAM: roughly 5–8 GB peak
 across all containers plus the two local models loaded (`granite4:1b`,
 `granite-embedding:30m`); add ~1–2 GB transiently when `verifier-executor`
-runs a job (capped at 2 GB per job via `RLIMIT_AS`). VRAM: ~2.5–3.5 GB for
+runs a job. The per-job `RLIMIT_AS` cap is **16 GB** in `docker-compose.yml`
+(`CALIPER_AS_LIMIT_MB=16384`): the 2 GB code default caused a SIGSEGV
+in the real container in M7, and the cap was re-confirmed live in
+WO-M8.0, where the measured peak RSS of a full gauge-check sweep was
+~0.56 GB. VRAM: ~2.5–3.5 GB for
 those same models — modest relative to a current mid/high-range GPU. None
 of this is required to read or evaluate the architecture; it only matters
 once running the stack locally.
@@ -437,9 +447,14 @@ Gauge format for the virtual collaudo (M1): [`config/gauges/`](config/gauges/REA
    docker compose up -d
    ```
 
-   First run pulls ~10 GB of images. `prusaslicer` stays out — it's
-   profile-gated and invoked on demand only (see §8, and the "not
-   verified" note on its mount paths below).
+   First run pulls the images listed in §8 (see Capacity). `prusaslicer`
+   stays out — it's profile-gated and invoked on demand only (see §8).
+
+   If a previous CALIPER stack ever ran on this machine, check
+   `docker volume ls` first: the compose project is named `caliper`, so
+   `up` silently reuses old volumes (old Flowise account, old Qdrant
+   points). For a clean install, set `COMPOSE_PROJECT_NAME` to a new
+   name in `.env` (this happened, and was fixed this way, in WO-M8.0).
 
 3. Pull the local models into Ollama — not bundled in the image, and not
    auto-pulled on first request:
@@ -449,28 +464,60 @@ Gauge format for the virtual collaudo (M1): [`config/gauges/`](config/gauges/REA
    docker compose exec ollama ollama pull granite-embedding:30m
    ```
 
-4. Open Flowise (`http://localhost:3000`) and register an account — this
-   is Flowise's own local user store, first-run only, unrelated to
-   anything else in the stack. Then go to **Settings → API Keys** and
-   create a key. It cannot exist before this step, so it can't be
-   pre-baked into the image or `.env.example`.
+4. Bootstrap Flowise — the **validated procedure** is the bootstrap
+   script, not manual UI steps. It registers the admin account, creates
+   the API key the orchestrator needs, creates the OpenAI credential and
+   attaches it to the two L2 chatflows; it is idempotent. In `.env`, set
+   `FLOWISE_USERNAME` (an email) and `FLOWISE_PASSWORD` (4 character
+   classes: lower, upper, digit, symbol), plus `OPENAI_API_KEY` for L2
+   generation. Then, from the repo root on the host (Python 3, stdlib
+   only):
 
-5. Put that key in your local `.env` as `FLOWISE_API_KEY`, then import the
-   chatflows versioned in [`services/flowise/chatflows/`](services/flowise/chatflows):
+   ```sh
+   set -a; . ./.env; set +a
+   FLOWISE_URL=http://localhost:${FLOWISE_PORT:-3000} CALIPER_ENV_FILE=./.flowise_bootstrap.env python3 ops/runpod/flowise_bootstrap.py
+   ```
+
+   Copy `FLOWISE_API_KEY` from `./.flowise_bootstrap.env` into `.env`
+   (keep both files out of git and readable only by you).
+
+5. Import the chatflows versioned in
+   [`services/flowise/chatflows/`](services/flowise/chatflows), then run
+   the bootstrap once more so the OpenAI credential gets attached to the
+   L2 chatflows that now exist, and recreate the dashboard so it picks up
+   the key:
 
    ```sh
    docker compose up flowise-init
    ```
 
-   Idempotent — safe to re-run. Skips chatflows that already exist by
-   name, so it's also how you pick up newly added ones later.
+   ```sh
+   FLOWISE_URL=http://localhost:${FLOWISE_PORT:-3000} CALIPER_ENV_FILE=./.flowise_bootstrap.env python3 ops/runpod/flowise_bootstrap.py
+   ```
+
+   ```sh
+   docker compose up -d dashboard
+   ```
+
+   All three steps are idempotent. `flowise-init` skips chatflows that
+   already exist by name, so it is also how you pick up newly added ones.
+
+   *Validation status:* this sequence was run live in M7 (full, including
+   the OpenAI credential) and from clean volumes in WO-M8.0 (account →
+   API key → 3 chatflows; credential step skipped there for lack of a
+   key). The older manual path — register in the Flowise UI, create an
+   API key under **Settings → API Keys**, run `flowise-init` — has
+   **not** been tested end-to-end. By itself it does not create or
+   attach the OpenAI credential, so L2 generation would also need that
+   done by hand in the UI, on the ChatOpenAI node of both L2 chatflows.
 
 6. Verify:
 
    | URL | What you should see |
    |---|---|
    | `http://localhost:8000` | dashboard — status + read-only logs for every service, ordered by pipeline level |
-   | `http://localhost:3000` | Flowise — "CALIPER - L2.5 Specification Normalization" in the chatflow list |
+   | `http://localhost:8000/prompt-to-part.html` | Prompt to Part — prompt → 3D part → STEP/STL/G-code/PDF (calls GPT, real cost; set `PROMPT_TO_PART_MODE=RO` to disable) |
+   | `http://localhost:3000` | Flowise — the 3 `CALIPER - …` chatflows (L2.5, L2 CadQuery, L2 Sketch-First) in the chatflow list |
    | `http://localhost:3010` | Open WebUI — empty until the Livello 6 dataset has real cases |
    | `http://localhost:6333/dashboard` | Qdrant |
 
@@ -481,11 +528,8 @@ Gauge format for the virtual collaudo (M1): [`config/gauges/`](config/gauges/REA
   bootstrap described in
   [`docs/architettura-prototipo-mesh-llm.md`](docs/architettura-prototipo-mesh-llm.md)
   happens.
-- Only Livello 2.5 (specification normalization) has a chatflow so far —
-  Livello 2 (generation) doesn't yet.
-- `prusaslicer`'s mount paths (`/models`, `/gcode`, `/config`) are
-  deduced from the upstream repo's description, not inspected directly —
-  confirm before running `docker compose run prusaslicer` for real.
+- The Flowise bootstrap is a script you run by hand (step 4–5), not a
+  compose service.
 
 ## Naming
 
