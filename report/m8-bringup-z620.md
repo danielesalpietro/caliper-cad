@@ -117,7 +117,7 @@ stati un budget largo ma non misurato.
 ## Debito tecnico e rischi noti
 
 - Sul nodo restano dati di test: due fixture di M7 nel `dataset` e 5 record nel log virtuale, utili per
-  rieseguire i TC. La pulizia passa dal GO di `hpc`; i record di `pitch 0.05` mantengono attiva l'esclusione per
+  rieseguire i TC. Tenerli o cancellarli decide l'utente (owner dei dati; `hpc` ha chiarito il 22/12 che il suo GO copre le risorse del nodo, non i dati); i record di `pitch 0.05` mantengono attiva l'esclusione per
   quella spec.
 - La chiave OpenAI sul nodo sta nel `.env` (600) e in un file della home dell'utente (portato da 664 a 600 in
   sessione). Conservazione o rimozione del file e rotazione: decide l'utente.
