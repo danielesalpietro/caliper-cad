@@ -1,0 +1,7 @@
+{"tag": "cold", "health": {"indexed_cases_physical": 2, "indexed_records_virtual": 2}, "qdrant": {"caliper_l6_dataset": 2, "caliper_virtual_log": 5}}
+{"tag": "reindex-1", "reindex": {"physical_before": 2, "physical_after": 2, "virtual_before": 2, "virtual_after": 2}, "health": {"indexed_cases_physical": 2, "indexed_records_virtual": 2}, "qdrant": {"caliper_l6_dataset": 2, "caliper_virtual_log": 5}}
+{"tag": "reindex-1-again", "reindex": {"physical_before": 2, "physical_after": 2, "virtual_before": 2, "virtual_after": 2}, "health": {"indexed_cases_physical": 2, "indexed_records_virtual": 2}, "qdrant": {"caliper_l6_dataset": 2, "caliper_virtual_log": 5}}
+{"restart": "2026-12-22T23:42:24.605744333Z running"}
+{"tag": "after-restart", "health": {"indexed_cases_physical": 0, "indexed_records_virtual": 0}, "qdrant": {"caliper_l6_dataset": 2, "caliper_virtual_log": 5}}
+{"tag": "reindex-2", "reindex": {"physical_before": 0, "physical_after": 4, "virtual_before": 0, "virtual_after": 0}, "health": {"indexed_cases_physical": 4, "indexed_records_virtual": 0}, "qdrant": {"caliper_l6_dataset": 2, "caliper_virtual_log": 5}}
+{"offset_on_disk": 2868, "log_bytes": 2868}

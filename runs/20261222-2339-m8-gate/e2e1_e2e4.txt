@@ -1,0 +1,6 @@
+{"tc": "E2E-1", "rep": 1, "http": 200, "wall_s": 5.2, "json": {"feature": "thread", "nominal": "M6", "pitch": 1, "tolerance": 0.3, "tolerance_type": "", "measured_as": ""}}
+{"tc": "E2E-1", "rep": 2, "http": 200, "wall_s": 0.9, "json": {"feature": "thread", "nominal": "M6", "pitch": 1, "tolerance": 0.3, "tolerance_type": "", "measured_as": ""}}
+{"tc": "E2E-1", "rep": 3, "http": 200, "wall_s": 0.9, "json": {"feature": "thread", "nominal": "M6", "pitch": 1, "tolerance": 0.3, "tolerance_type": "", "measured_as": ""}}
+{"tc": "E2E-4/verify", "wall_s": 6.0, "status": "PASS", "checks": [["python_syntax", "PASS"], ["cadquery_import", "PASS"], ["result_variable", "PASS"], ["execution_and_geometry", "PASS"]], "part": "9bf9c97b-82b8-497b-9fda-074b8991960e.step"}
+{"tc": "E2E-4/gauge", "gauge": "thread_M6_GO_ISO68-1.step", "wall_s": 5.4, "status": "PASS", "interference_volume_mm3": 0.0, "error": null, "keys": ["gauge_step_path", "interference_volume_mm3", "mode", "part_source", "part_step_path", "preflight_diagnostics", "source", "status", "sweep"]}
+{"tc": "E2E-4/gauge", "gauge": "thread_M6_NOGO_ISO68-1.step", "wall_s": 5.7, "status": "PASS", "interference_volume_mm3": 0.0, "error": null, "keys": ["gauge_step_path", "interference_volume_mm3", "mode", "part_source", "part_step_path", "preflight_diagnostics", "source", "status", "sweep"]}

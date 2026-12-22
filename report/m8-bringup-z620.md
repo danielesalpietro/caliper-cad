@@ -1,8 +1,9 @@
 # Report WO-M8.0 — bring-up dello stack sul nodo Z620 del POD AI
 
-> **Fa fede** sui fatti di WO-M8.0. Stato: **criteri di chiusura soddisfatti, in attesa del gate del
-> Supervisor**. Verificati: stack, smoke, isolamento, budget, prove senza GPT (c, d), **TC-E2E-1..7 tutti verdi**
-> e mappatura finale delle porte consegnata a `hpc`. Aggiornato al 22/12/2026 (UTC).
+> **Fa fede** sui fatti di WO-M8.0. Stato: **criteri di chiusura soddisfatti; gate offline del Supervisor
+> concorde; suite rieseguita dal vivo al gate, 7/7 verde**. Verificati: stack, smoke, isolamento, budget, prove
+> senza GPT (c, d), **TC-E2E-1..7 verdi in due giri indipendenti** e mappatura finale delle porte consegnata a
+> `hpc`. Aggiornato al 22/12/2026 (UTC).
 > Dettaglio cronologico: [`../logbook/2026-12-20-wo-m8-0-bringup-z620.md`](../logbook/2026-12-20-wo-m8-0-bringup-z620.md),
 > [`../logbook/2026-12-21-wo-m8-0-bringup-z620.md`](../logbook/2026-12-21-wo-m8-0-bringup-z620.md),
 > [`../logbook/2026-12-22-wo-m8-0-bringup-z620.md`](../logbook/2026-12-22-wo-m8-0-bringup-z620.md).
@@ -67,6 +68,7 @@ Fingerprint completo: [`../runs/20261221-001605-m8-sweep/env_fingerprint.txt`](.
 | E2E-3 — `pitch 0.05` | PASS sui criteri meccanici: 2 tentativi, `RETRY_GENERIC` al 2°, uscita anticipata, `unrecoverable_virtual`, un `case_id`; causa confermata a mano: SIGKILL a 10,05 s di CPU (budget, non geometria) | 🟢 |
 | E2E-5 — restart dello stream-agent | PASS: punti Qdrant 1 (L6) / 3 (virtuale) prima e dopo `docker restart` e reindex, nessun duplicato; offset ripreso dal disco (1683 byte = dimensione del log) | 🟢 |
 | E2E-6 — esclusione senza Flowise | PASS: «2 fallimenti virtuali >= soglia 2, corroborati … — esclusione applicata», generazione non avviata, righe `/api/v1/` di Flowise 23 → 23 | 🟢 |
+| Riesecuzione dal vivo al gate (22/12, 23:39–23:43 UTC) | **7/7 PASS**, stessi valori del primo giro: GO 0,305925 / NO-GO 20,158069 mm³. Memoria dell'orchestratore temporanea e isolata (dati del nodo invariati, verificato); E2E-6 con due casi distinti preparati fin dall'inizio. Harvest `runs/20261222-2339-m8-gate/` | 🟢 |
 | Mappatura finale delle porte (passo h) | consegnata a `hpc` (registro del POD, non qui): 8 porte assegnate, tutte su 127.0.0.1 | 🟢 |
 
 ### Budget CPU (passo f, E2E-8 sul Z620) 🟢
@@ -121,6 +123,9 @@ stati un budget largo ma non misurato.
   quella spec.
 - La chiave OpenAI sul nodo sta nel `.env` (600) e in un file della home dell'utente (portato da 664 a 600 in
   sessione). Conservazione o rimozione del file e rotazione: decide l'utente.
+- #49 (nuovo, dal vivo nella riesecuzione): `/reindex` concorrente al loop di background dello stream-agent
+  duplica i casi nella deque in memoria (`/health` 4 contro 2 punti su Qdrant). Qdrant è integro; il contesto
+  di `/chat` e i contatori no. Fix da decidere.
 - E2E-6: due chiamate GPT in più rispetto al piano, per una preparazione non riletta prima di agire (logbook
   22/12, «Insuccessi e correzioni»).
 - Immagini di terzi non pinnate (`ollama:latest`, `open-webui:main`, `qdrant:latest`,
