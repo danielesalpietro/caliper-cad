@@ -418,3 +418,19 @@ Fonte: `report/m8-bringup-z620.md` sul branch `claude/wo-m8-0-bringup-z620` (`dd
   per Flowise ma **le legge `flowise_bootstrap.py`**. Il commento in
   `.env.example` è stato corretto di conseguenza.
 - Restano da fare: **L7** e il `verification_status` del manifest dei calibri.
+
+### 7.2 PR E — `scripts/verify_docs.py` (2026-12-22)
+
+Implementato con i controlli D1–D5 e C1–C2. D1–D5 corrispondono ai punti
+1, 2, 5, 6 del §5.3, con l'aggiunta dei termini superati del piano F2.3;
+C1–C2 ai punti 4 e 7. Gira come job separato `verify-docs` in
+`regression.yml`.
+
+- **Rosso** osservato su `develop` @ `d8fcd55`: D1–D5 tutti FAIL.
+- **Verde** dopo le PR #45 e #47, più due correzioni in questa PR:
+  il percorso inesistente nell'architettura e il banner su `report_m7_run0.md`.
+- **C1 (#43) e C2 (#44)** risultano XFAIL. Una prova di mutazione dimostra
+  che diventano FAIL appena il codice viene corretto, così ci si ricorda di
+  attivarli.
+- **Non implementati:** i knob confrontati con una tabella unica (manca la
+  tabella, PR B) e lo stato online delle issue citate.

@@ -1,5 +1,7 @@
 # Report M7 run0 — prima esecuzione su hardware dedicato privato
 
+> **STORICO** — report di M7 (2026-08-25), PR #31 mergiata. Superato da: `docs/logbook.md` per lo stato, `report/m8-bringup-z620.md` (WO-M8.0) per le misure sul nodo attuale. Non rieseguire come istruzioni.
+
 Data: 2026-08-25. Autore: sessione Claude Code, eseguita in SSH diretto
 sulla workstation privata dell'utente (non RunPod, non un noleggio
 vast.ai — quella macchina fisica ospita anche altri progetti/noleggi,

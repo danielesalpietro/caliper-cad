@@ -30,6 +30,21 @@ on:
     branches: [develop]
 
 jobs:
+  # Coerenza documentazione/repo (audit 2026-12-20 §5.3 + F2.3 del piano di
+  # adeguamento): job separato e veloce, solo stdlib, nessuna dipendenza.
+  # Non è tra i check richiesti per il merge finché l'utente non decide
+  # di renderlo bloccante.
+  verify-docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: verify_docs.py — link, conteggi, servizi, banner, termini superati, invarianti C1/C2
+        run: python scripts/verify_docs.py
+
   verify-scripts:
     runs-on: ubuntu-latest
     # Budget generoso: TC2 (sweep elicoidale completo) misura da solo

@@ -63,6 +63,10 @@ def read(rel):
     return (ROOT / rel).read_text(encoding="utf-8")
 
 
+# documenti esclusi da D1: gli audit citano testo proposto e file di altri branch
+D1_EXEMPT = ("docs/audit_documentazione_",)
+
+
 def md_files():
     out = []
     for p in sorted(ROOT.rglob("*.md")):
@@ -87,6 +91,8 @@ def _clean(target):
 def check_d1():
     errors = []
     for rel in md_files():
+        if rel.startswith(D1_EXEMPT):
+            continue
         base = (ROOT / rel).parent
         text = read(rel)
         for m in LINK_RE.finditer(text):
