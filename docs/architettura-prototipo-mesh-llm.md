@@ -735,7 +735,7 @@ un'assunzione arbitraria di questo progetto.
    Livello 6.
 5. ~~Scaffold Docker del motore di esecuzione e dell'interfaccia web~~
    **[v7] FATTO** — `docker-compose.yml`, `services/stream-agent/`
-   (adattamento scritto), `services/landing/dashboard.html`,
+   (adattamento scritto), services/landing/dashboard.html (*[agg. 2026-12-22] superato: oggi la dashboard è `services/dashboard/`*),
    `config/prusaslicer/caliper-pla.ini`, `.env.example`. Validato solo
    con `docker compose config` (sintassi/risoluzione variabili) — **non
    ancora eseguito per davvero**: resta vuoto/non testabile end-to-end

@@ -1,0 +1,7 @@
+# termine<TAB>perché è superato (controllo D5 di scripts/verify_docs.py, solo sui documenti vivi)
+Only Livello 2.5 (specification normalization) has a chatflow	3 chatflow versionati dal M6 (services/flowise/chatflows/manifest.json)
+capped at 2 GB per job via `RLIMIT_AS`	RLIMIT_AS è 16384 MB in docker-compose.yml (M7, misurato in WO-M8.0)
+license-TBD	LICENSE è MIT
+license: TBD	LICENSE è MIT
+current milestone (M4	milestone corrente: M8 (#20)
+deduced from the upstream repo's description	mount di prusaslicer verificati in M7
