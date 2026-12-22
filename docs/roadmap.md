@@ -40,7 +40,7 @@ del piano di adeguamento come sub-issue di #20.
 
 | WO | Oggetto | Gate | Dipende da | Chi | Stato |
 |---|---|---|---|---|---|
-| WO-M8.0 | Bring-up dello stack sul nodo Z620 del POD AI: fix porte/budget del compose, deploy, smoke, isolamento, rimisura budget, TC-E2E-1..7 | G-LIVE, G-PAY | GO diretto di `hpc` (D13; utente ha autorizzato `hpc` il 20/12/2026) | sessione esecutrice + `hpc` | in corso (pausa per il finding #40 chiusa il 20/12/2026: store immagini spostato da `hpc` sul disco dati, GO diretto alla ripresa) |
+| WO-M8.0 | Bring-up dello stack sul nodo Z620 del POD AI: fix porte/budget del compose, deploy, smoke, isolamento, rimisura budget, TC-E2E-1..7 | G-LIVE, G-PAY | GO diretto di `hpc` (D13; utente ha autorizzato `hpc` il 20/12/2026) | sessione esecutrice + `hpc` | **gate del Supervisor superato** (23/12/2026): TC-E2E-1..7 7/7 al primo giro e alla riesecuzione dal vivo al gate, stessi valori (branch `claude/wo-m8-0-bringup-z620`, commit `1ba8962`); finding #40–#44, #49; resta la PR del branch (su richiesta dell'utente) |
 | WO-M8.1 | Schema L6 formale + validatore + verify in CI | G-CI | — | sessione esecutrice | da avviare |
 | WO-M8.2 | Bootstrap retroattivo dei casi storici nello schema | G-CI (validatore) | WO-M8.1, D12 | utente + Fabrizio, guidati da una sessione | da avviare |
 | WO-M8.3 | Primo lotto: stampa dei pezzi PASS-virtuali di M6/M7, misura, registrazione, concordanza | G-PHYS | WO-M8.1, WO-M8.0 (G-code sul nodo) | utente (stampa e calibro) + sessione | da avviare |
