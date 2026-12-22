@@ -1,5 +1,7 @@
 # Retrospettiva — bring-up M6 su RunPod (fallimento di processo del supervisore)
 
+> **STORICO** — retrospettiva del 2026-08-22. Le azioni correttive sono state adottate come direttive di `CLAUDE.md` (in particolare 5, 7 e 9). Superato da: `CLAUDE.md` §Direttive. Non rieseguire come istruzioni.
+
 Data: 2026-08-22. Autore: sessione di supervisione (issue #15/#18).
 Registrata su richiesta esplicita dell'utente. Tono: onestà, non difesa —
 lo stesso standard che la review (`docs/review_tecnica.md`) applica al

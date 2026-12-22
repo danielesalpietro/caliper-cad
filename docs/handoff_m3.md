@@ -1,5 +1,7 @@
 # Handoff — M3: Pipeline sketch-first → compilazione → collaudo
 
+> **STORICO** — eseguito: M3 mergiata (PR #11, 2026-08-21), criterio di accettazione raggiunto solo in parte (issue #4 aperta). Superato da: `docs/logbook_fase3.md`, `docs/logbook.md`. Non rieseguire come istruzioni.
+
 Prompt pronto per la sessione che implementa M3. Copiabile così com'è
 come primo messaggio di una nuova sessione Claude Code.
 

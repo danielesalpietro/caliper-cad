@@ -1,5 +1,7 @@
 # Handoff — M2: Controlli geometrici deterministici (TC1/TC2/TC3)
 
+> **STORICO** — eseguito: M2 chiusa (PR #8, 2026-08-21). Superato da: `docs/logbook_fase2.md`, `docs/logbook.md`. Non rieseguire come istruzioni.
+
 Prompt pronto per la sessione che implementa M2. Copiabile così com'è
 come primo messaggio di una nuova sessione Claude Code.
 
