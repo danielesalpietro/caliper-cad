@@ -1,5 +1,8 @@
 # Checklist personale — verifica post riavvio pod (run1)
 
+> **STORICO** — checklist personale del run1 M6 (2026-08-22). Le voci 2–4 (password Flowise, `HTTP_SECURITY_CHECK`, `taskset`/limiti AS-STACK) e il budget 140 s sono stati poi committati (PR #25: `ops/runpod/start.sh`, `supervisord.conf`, `gauge_check.py`). Superato da: `ops/runpod/README.md` e `ops/runpod/start.sh`. Non rieseguire come istruzioni.
+> Ancora valido: §5, `RETRY_LOG_PATH` (default dentro il repo, `retry_policy.py`; sul pod lo esporta `start.sh`).
+
 Basata su cosa e' andato storto/sorprendente in questa sessione.
 Obiettivo: capire in 2 minuti cosa e' sopravvissuto al riavvio e cosa
 va rifatto, senza riscoprirlo da zero.

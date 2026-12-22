@@ -7,8 +7,19 @@ Fonti vincolanti: `docs/handoff_m6_run1.md` (branch
 TC-E2E), `docs/report_run0.md` (contesto run0 e gate del re-run).
 Supervisione: issue #18 + push su questo branch (`claude/m6-rerun-run1`).
 
-Placeholder — popolato passo dopo passo, push incrementale dopo ogni
-sezione completata.
+> **STORICO** — run1 M6 completato il 2026-08-22, mergiato con PR #26. Le sezioni sono in ordine
+> cronologico: diverse prime prove ROSSE sono superate più avanti nel documento (rimando in testa a
+> ciascuna). Il branch `claude/m6-rerun-run1` non esiste più.
+>
+> **Sintesi finale:**
+> - 9/9 TC-E2E eseguiti.
+> - SIGSEGV risolto al Tentativo 5 (affinità CPU dalla quota cgroup + `CALIPER_STACK_LIMIT_MB`/`CALIPER_AS_LIMIT_MB`).
+> - Primo PASS end-to-end reale (E2E-2: GO 0.305925 mm³, NO-GO 20.158069 mm³).
+> - Budget dello sweep ricalibrato a 140 s (E2E-8).
+> - Riserve: E2E-3 PASS solo sulla meccanica del retry loop (il FAIL viene da `RLIMIT_CPU`); E2E-4 FAIL finale di C2 verificato nel codice, non eseguito attraverso il loop.
+
+*(Nota originale: "Placeholder — popolato passo dopo passo, push incrementale dopo ogni
+sezione completata.")*
 
 ## Pod
 
@@ -20,10 +31,6 @@ sezione completata.
   `nproc`. Stesso pattern del run0 (256 visibili vs ~27.2 reali,
   rapporto ~9.4x quasi identico) — sembra strutturale su RunPod, non
   un caso isolato. Rilevante per il Passo 1 (SIGSEGV).
-
-## Passo 0 — verifica boot
-
-(in corso)
 
 ## Passo 0 — verifica boot (completato, con 2 intoppi reali)
 
@@ -88,6 +95,8 @@ template RunPod — vale la pena renderlo deterministicamente corretto,
 non lasciarlo alla probabilita' dell'alfabeto base64.
 
 ## Passo 1 — SIGSEGV (timebox 45 minuti, sequenza esaurita — ROSSO)
+
+> → Superato: vedi §"Passo 1 (continua) — Tentativo 5" (VERDE).
 
 **Numeri ambiente** (a costo zero, come richiesto): `nproc`=128,
 `nproc --all`=256 (il cpuset qui restringe parzialmente, a differenza
@@ -316,6 +325,8 @@ GIA' pieni). Nessun fix unilaterale applicato, come da istruzione.
 
 ### E2E-3 — spec irrealizzabile (pitch:0.05)
 
+> → Superato: vedi §"E2E-3 — RIPROVA dopo il fix SIGSEGV".
+
 **Comando**: `L2_STRATEGY=param_first L2_SKETCH_CHATFLOW_ID=<id>
 python3 generate_and_verify.py '{"feature":"thread","nominal":"M6","pitch":0.05,"engagement_length_mm":8.0}'`
 
@@ -449,6 +460,8 @@ richieste nei log"). `stdout` completo (3 run concatenati) in
 `/workspace/caliper-runs/incoming/tc-e6.log`.
 
 ### E2E-7 — gauge job con CPU limit basso -> TIMEOUT strutturato: NON ESEGUIBILE come specificato
+
+> → Completato: vedi §"E2E-7 — RIPROVA dopo il fix SIGSEGV" (leva corretta: `GAUGE_CHECK_TIMEOUT_SECONDS`).
 
 **Setup**: copiato `config/gauges/thread_M6_GO_ISO68-1.step` in
 `/workspace/data/models/thread_M6_test_part.step` (unico modo per

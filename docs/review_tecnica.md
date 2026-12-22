@@ -1,5 +1,7 @@
 # Review tecnica critica — CALIPER (architettura + M1–M4)
 
+> **STORICO** (2026-08-21, issue #15 chiusa) — stato attuale delle criticità: **§0**.
+
 Sessione di sola lettura, come da `docs/handoff_review.md` e issue #15.
 Letti per intero: `architettura-prototipo-mesh-llm.md`, `logbook.md`,
 `logbook_fase1-4.md`, `handoff_m1-m4.md`, tutto il codice di
@@ -8,6 +10,32 @@ Letti per intero: `architettura-prototipo-mesh-llm.md`, `logbook.md`,
 `config/gauges/`, `presets.json`, le issue #4/#9/#10/#15 e le PR
 #6–#8, #11–#14. Nessuna modifica a codice o configurazione; questo
 documento è l'unico output.
+
+---
+
+## 0. Stato attuale delle criticità (aggiornato al 2026-12-22)
+
+> **STORICO** — le sezioni 1–5 sono la review del 2026-08-21 (base M1–M4), da non riscrivere.
+> Questa sezione è l'**unica fonte** dello stato di C1–C11: gli altri documenti rimandano qui.
+> Va aggiornata nella stessa PR che cambia lo stato di una criticità.
+
+| C | Stato | Evidenza |
+|---|---|---|
+| C1 bbox vs foro | ✅ Chiusa (M5), confermata dal vivo in M6/M7 | TC-M5-1; `presets.json` thread `dimensional_check: "gauge"`; E2E-2 PASS |
+| C2 solo GO nel loop | ✅ Chiusa nel codice (M5). ⚠️ FAIL finale `gauge_check_nogo_no_interference` mai osservato attraverso il loop | `generate_and_verify.py` (ramo NO-GO PASS → FAIL); E2E-4 in M6, M7 e WO-M8.0 con orchestratore bypassato (`logbook_fase6.md` §E2E-4) |
+| C3 `snap_fit` crash | ✅ Chiusa in sandbox (TC-M5-3); mai esercitata dal vivo | `logbook_fase5.md` Blocco C |
+| C4 sketch-first fragile | ✅ Mitigata con `param_first` (M5); `sketch_first` mai provata dal vivo (#4 aperta) | `verify_param_first.py` |
+| C5 chiave/esclusione memoria | 🟡 Parziale: codice chiuso (M5), provenienza nello schema L6 → M8 | TC-M5-6; issue #20 |
+| C6 id Qdrant | ✅ Chiusa (M5), dal vivo in M6/M7 | `stream-agent/app.py` (uuid5); E2E-5 |
+| C7 verdetto falsificabile | ✅ Chiusa (M5, split esecuzione/misura). Riserva: `/models` leggibile dal processo non fidato | `logbook_fase5.md` Blocco D e §Riserve |
+| C8 budget CPU | 🟡 Mitigata per ambiente, non risolta strutturalmente (nessun budget wall-clock primario, nessun pinning dei thread OCC) | Rimisure: RunPod 140 s (M6), Z8 405 s e 25 s (M7), Z620 345 s e 10 s (WO-M8.0); `CALIPER_CPU_LIMIT_S` mai calibrato sul caso pesante di E2E-3 |
+| C9 sistema mai integrato | ✅ Chiusa | M6 9/9 (RunPod), M7 TC-E2E-1..7 (Docker) |
+| C10 secondari | 🟡 Parziale. Chiusi: AnnAssign, CI su `claude/**`, cleanup `/exec/parts`, bind 127.0.0.1, Flowise pinnato. Aperti: `_indexed_files` senza limite, watcher seriale, epsilon non versionati coi calibri; aliasing dello sweep misurato solo in parte (E2E-9) | `logbook_fase5.md` Blocco H; `logbook_fase6.md` §E2E-9 |
+| C11 L6 vuoto / conferma L2.5 | 🟡 Parziale: `--confirm` fatto (M6); L6 ancora vuoto, gate anti-bias inerte senza dati fisici → M8 | `verify_confirm_flag.py`; issue #20 |
+
+Rischi emersi dopo la review, tracciati altrove: #35 (accesso a `/api/generate`), #36 (dominio
+geometrico), #42 (`baseUrl` Ollama pod/compose), #43 (catena dei timeout del gauge-check, che
+risponde alla domanda aperta 6 di §5), #44 (`clearance_fit` non raggiungibile da L2.5).
 
 ---
 

@@ -1,5 +1,8 @@
 # Handoff M6 — run1 (re-run sul pod RunPod)
 
+> **STORICO** — eseguito: run1 M6 (2026-08-22), 9/9 TC-E2E, PR #25/#26. Superato da: `docs/logbook_fase6.md`. Non rieseguire come istruzioni.
+> Correzione nota: per E2E-7 la leva è `GAUGE_CHECK_TIMEOUT_SECONDS`, non `GAUGE_CHECK_CPU_LIMIT_SECONDS`.
+
 Per la sessione esecutrice nel pod. Autosufficiente: si legge questo, si
 lavora. Il contesto completo è in `docs/report_run0.md` (analisi run0 e
 gate), la suite TC-E2E resta quella di `docs/handoff_m6.md` (Passo 3).

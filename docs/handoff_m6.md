@@ -1,5 +1,8 @@
 # Handoff — M6: Bring-up reale su RunPod (dentro il pod)
 
+> **STORICO** — eseguito: M6 chiusa (run0 + run1, PR #25/#26, 2026-08-22). Resta la specifica della suite TC-E2E-1..9, riusata in M7 e in WO-M8.0. Superato da: `docs/logbook_fase6.md`, `docs/handoff_m6_run1.md`. Non rieseguire come istruzioni.
+> Correzioni note: per E2E-7 la leva è `GAUGE_CHECK_TIMEOUT_SECONDS` (wall-clock del watcher), non `GAUGE_CHECK_CPU_LIMIT_SECONDS` (`logbook_fase6.md` §E2E-7); GPU e vCPU descritte qui (RTX 3090, 256 vCPU) valgono solo per il pod del run0 (run1: RTX A6000, 128 vCPU visibili).
+
 Prompt per la sessione Claude Code che gira **dentro il pod RunPod**
 (`claude` nel web terminal del pod). Non è una sessione sandbox: hai
 shell, GPU (RTX 3090 24GB), git e i servizi CALIPER in `localhost`.

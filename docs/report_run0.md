@@ -1,5 +1,7 @@
 # Report run0 RunPod — analisi completa e preparazione al re-run
 
+> **STORICO** — analisi del run0 M6 (2026-08-22). Il SIGSEGV dato qui come "mitigato, non validato" è stato poi risolto nel run1; il commento per la issue #18 è stato pubblicato. Superato da: `docs/logbook_fase6.md` (run1, 9/9). Non rieseguire come istruzioni.
+
 Data: 2026-08-22. Autore: sessione di supervisione (issue #15/#18).
 Fonti primarie: `docs/logbook_runpod_run0.md` (branch
 `claude/m6-runpod-bringup-run0`, chiusura `25eda9a`),

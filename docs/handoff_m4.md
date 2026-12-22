@@ -1,5 +1,7 @@
 # Handoff — M4: Chiusura del loop di retrieval, firewall simulato/fisico
 
+> **STORICO** — eseguito: M4 chiusa (PR #14, 2026-08-21). Superato da: `docs/logbook_fase4.md`, `docs/logbook.md`. Non rieseguire come istruzioni.
+
 Prompt pronto per la sessione che implementa M4. Copiabile così com'è
 come primo messaggio di una nuova sessione Claude Code.
 

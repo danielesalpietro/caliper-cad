@@ -1,5 +1,7 @@
 # Logbook — RunPod run 0: bring-up ambiente (pre-M6)
 
+> **STORICO** — run0 M6 (2026-08-22). I "Prossimi passi" in fondo sono stati eseguiti nel run1 e il lavoro è mergiato (PR #24/#25); il pod descritto non esiste più. Superato da: `docs/logbook_fase6.md`. Non rieseguire come istruzioni.
+
 Sessione di bootstrap/diagnosi sul pod RunPod (`root@213.192.2.75:40154`,
 container `84bacb71e8d0`, RTX 3090 24GB, 256 vCPU) eseguita via SSH da
 sessione supervisore esterna, prima di entrare nella suite TC-E2E di M6
