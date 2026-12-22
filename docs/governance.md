@@ -93,7 +93,7 @@ Validi per tutti i WO. Ogni report che nomina un gate **ne ripete la definizione
   worktree. Leggono prima `CLAUDE.md`, poi la issue del WO. Propongono, non decidono, sui cambi a codice
   condiviso. Su pod RunPod la sessione esecutrice gira **dentro il pod**.
 - **Revisore di coerenza:** sessione separata, sola lettura, dopo ogni milestone o ondata di WO; esito in
-  `docs/revisioni/revisione-AAAA-MM-GG.md`.
+  `docs/revisioni/revisione-<AAAA-MM-GG>.md`.
 - **Owner esterni delle risorse:** danno il GO sulle loro risorse **direttamente all'esecutore**:
   - **POD AI** (decisione dell'utente del 20/12/2026, D13): due nodi, **Z8 G4** (RTX PRO 4000) e **Z620**
     (RTX 5060 Ti 16 GB). CALIPER si testa su **uno dei due nodi**, in una **finestra concessa da `hpc`**.

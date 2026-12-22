@@ -105,7 +105,7 @@ Docker o workflow di CI, quindi nessun run a pagamento e nessun impatto su `regr
 2. `scripts/install-hooks.sh` (via `git rev-parse --git-path`, valido per tutti i worktree): blocca
    `.env` (tranne `.env.example`), `.caliper_env`, `*.pem|key|pfx`, e righe che somigliano a chiavi
    (`sk-…`, `ghp_…`, `OPENAI_API_KEY=` con valore). Mai `--no-verify` (S9).
-3. `scripts/04_check_docs.sh` adattato: link Markdown relativi e percorsi citati esistenti, termini superati
+3. `scripts/verify_docs.py` (PR #48, scritto dalla sessione di documentazione; sostituisce il previsto `04_check_docs.sh`): link Markdown relativi e percorsi citati esistenti, termini superati
    (`scripts/termini-superati.tsv`, es. «#18 canale di supervisione»), issue aperte citate in `CLAUDE.md`.
    Va in `regression.yml` come job **separato** e inizialmente non bloccante (S12) — è una modifica a un
    workflow, quindi la si propone sulla issue e la decide l'utente.
@@ -155,7 +155,7 @@ runs/       invariato (harvest dei run: è la persistenza voluta dalla direttiva
 ### F5 — Revisione di coerenza
 
 Una sessione Revisore separata (sola lettura) confronta `CLAUDE.md`, governance, roadmap, CHANGELOG, README
-e lo stato delle issue; esito in `docs/revisioni/revisione-AAAA-MM-GG.md`. Da qui in poi: una revisione dopo
+e lo stato delle issue; esito in `docs/revisioni/revisione-<AAAA-MM-GG>.md`. Da qui in poi: una revisione dopo
 ogni milestone o ondata di WO (S14).
 
 ### F6 — Etichette di fonte retroattive (D5)
@@ -165,7 +165,7 @@ l'etichetta di fonte alle affermazioni di esito (🟢/🔵/⚪/…), e dove la f
 con una nota, non si indovina. Ordine, dal più citato:
 1. `docs/report_run0.md`, `docs/report_m7_run0.md`, `docs/logbook_fase6.md` (M6/M7, le prove dal vivo);
 2. `docs/review_tecnica.md` (C1–C11: quali criticità sono osservate e quali dedotte);
-3. `docs/logbook_fase1..5.md` e `docs/logbook_fase7.md`;
+3. `docs/logbook_fase<1..5>.md` e `docs/logbook_fase7.md`;
 4. `README.md` (sezione Status, in inglese: legenda nella stessa lingua).
 
 Ogni documento ripassato: un commit, con il conteggio prima/dopo delle affermazioni ⚪ riportato nella PR.

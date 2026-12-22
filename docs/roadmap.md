@@ -54,7 +54,7 @@ diversi, stesso schema). WO-M8.1 non dipende da nessuna istanza viva.
 | WO | Oggetto | Stato |
 |---|---|---|
 | Adeguamento F1+F3 | governance, metodo, roadmap, prompt dei WO, glossario, `report/` e `logbook/`, `CLAUDE.md` | in corso (branch `claude/adeguamento-f1`) |
-| Adeguamento F2 | `.gitattributes`, hook pre-commit, `04_check_docs.sh`, `.gitignore`, label, modello di PR; poi impostazioni GitHub (utente) | da avviare |
+| Adeguamento F2 | `.gitattributes`, hook pre-commit, controllo dei documenti (`scripts/verify_docs.py`, PR #48), `.gitignore`, label, modello di PR; poi impostazioni GitHub (utente) | da avviare |
 | Adeguamento F4 | issue di supervisione fissa, sub-issue di M8, issue `decisione-utente` | dopo il merge di F1 |
 | WO-ADG.6 | etichette di fonte retroattive sui report storici (D5) | dopo il merge di F1 |
 | WO-QRNG.1 | controllo GO/NO-GO di interferenza su staffa e dima di un progetto esterno (Forge-QRNG-PCIe-card), su STEP forniti da quel progetto; esito come commento sulla loro issue, niente push sul loro repo. Tocca #44 (`clearance_fit` irraggiungibile da prompt) | proposto; issue da aprire (utente); STEP consegnati il 21/12/2026 (4 file, SHA-256 ricalcolati e concordi); parte dopo la chiusura di WO-M8.0 |
