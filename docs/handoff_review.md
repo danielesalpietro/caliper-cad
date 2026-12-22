@@ -1,5 +1,7 @@
 # Handoff — Technical review critica dell'intero progetto (sola lettura)
 
+> **STORICO** — eseguito il 2026-08-21: risultato in `docs/review_tecnica.md`, issue #15 chiusa. Superato da: `docs/review_tecnica.md` (§0 per lo stato attuale delle criticità). Non rieseguire come istruzioni.
+
 Prompt pronto per la sessione di review. Copiabile così com'è come primo
 messaggio di una nuova sessione Claude Code.
 

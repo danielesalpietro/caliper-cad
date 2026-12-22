@@ -244,3 +244,6 @@ G4 privata (SSH diretto, non un pod). Nessuna PR aperta/mergiata da
 questa sessione — branch pushato, harvest in
 `runs/20260825-133500-m7-run0/`, in attesa di verifica/decisione
 dell'utente.*
+
+> **Esito (aggiunto il 2026-12-22):** PR #31 mergiata in `develop` il 2026-08-25; riesecuzione da zero della
+> stessa sessione esecutrice (non di un supervisore indipendente) in `docs/report_m7_run0.md` §8.

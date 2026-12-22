@@ -1,5 +1,7 @@
 # Handoff — M1: Scaffold di isolamento + calibri di riferimento
 
+> **STORICO** — eseguito: M1 chiusa (PR #7, 2026-08-21). Superato da: `docs/logbook_fase1.md`, `docs/logbook.md`. Non rieseguire come istruzioni.
+
 Prompt pronto per la sessione che implementa M1. Copiabile così com'è
 come primo messaggio di una nuova sessione Claude Code.
 

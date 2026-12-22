@@ -5,7 +5,7 @@ name: Regression — script di verifica (collaudo virtuale)
 # Ciclo di Collaudo Virtuale (docs/logbook.md, M1-M3) ha prodotto script
 # di verifica eseguibili a mano, rieseguiti manualmente ad ogni revisione
 # invece che tenuti automaticamente verdi. Con 12 script accumulati tra
-# M1/M2/M3, il costo di rieseguirli tutti a mano ad ogni cambiamento e'
+# M1/M2/M3 (oggi 22, fino a M6), il costo di rieseguirli tutti a mano ad ogni cambiamento e'
 # diventato reale — questo workflow li esegue automaticamente su ogni
 # push/PR verso develop, cosi' una regressione si nota subito e non alla
 # prossima revisione manuale.
@@ -47,8 +47,9 @@ jobs:
       # M2 su hardware di sviluppo con piu' core disponibili) viene
       # raggiunto molto piu' in fretta su un runner GitHub Actions piu'
       # debole/condiviso. Non e' un difetto del codice applicativo, ne'
-      # si tocca il valore di default usato in produzione (rimane 100s
-      # nel container reale, vedi gauge_check.py) — qui si allarga solo
+      # si tocca il valore di default usato in produzione (allora 100s;
+      # oggi default 140s nel codice, ricalibrato in M6/E2E-8, e 405s in
+      # docker-compose.yml, ricalibrato in M7) — qui si allarga solo
       # il budget del test harness per l'hardware di CI, tramite la
       # stessa variabile d'ambiente gia' prevista per l'override (vedi
       # gauge_check.py, GAUGE_CHECK_CPU_LIMIT_SECONDS). Valore non

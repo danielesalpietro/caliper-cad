@@ -1,5 +1,8 @@
 # Handoff — M5: Fix pack post-review (sbloccare l'end-to-end)
 
+> **STORICO** — eseguito: M5 chiusa (PR #22, 2026-08-22). Superato da: `docs/logbook_fase5.md`, `docs/logbook.md`. Non rieseguire come istruzioni.
+> Il riferimento a `origin/claude/review-tecnica` è superato: la review è in `develop`.
+
 Prompt pronto per la sessione che implementa M5. Copiabile così com'è come
 primo messaggio di una nuova sessione Claude Code.
 

@@ -1,5 +1,18 @@
 # Piano di recupero post-review — M5–M8 (RunPod + RTX 3090)
 
+> **Stato al 2026-12-22** (base `develop` @ `d8fcd55`). Il testo sotto è il piano del 2026-08-21 e resta
+> com'era; le note *[agg. 2026-12-22]* correggono solo i fatti superati.
+>
+> | Fase | Stato | Evidenza |
+> |---|---|---|
+> | M5 | ✅ chiusa 2026-08-22 (C1–C7 e C10; C8 rinviata) | PR #22, `logbook_fase5.md` |
+> | M6 | ✅ chiusa 2026-08-22 (9/9 TC-E2E) | PR #25/#26, `logbook_fase6.md` |
+> | M7 | ✅ chiusa 2026-08-25 (TC-E2E-1..7 in Docker) | PR #31, `logbook_fase7.md`, `report_m7_run0.md` |
+> | M8 | ⏳ in corso: WO-M8.0, bring-up sul nodo Z620 | issue #20 |
+>
+> Stato delle criticità C1–C11: unica fonte `docs/review_tecnica.md` §0. Hardware e costi RunPod: unica
+> fonte `docs/runbook_runpod.md`. Regole sulle PR: `CLAUDE.md` (direttiva 3).
+
 Supervisione: la sessione che ha condotto la review (`docs/review_tecnica.md`,
 issue #15). Questo documento è il piano operativo che attacca le criticità
 C1–C11 emerse dalla review, con la sequenza, l'infrastruttura (RunPod fino al
@@ -62,7 +75,7 @@ vincolanti per ogni sessione:
 | C5 — spec_key troppo larga, esclusione irrevocabile | **M5** (codice) + **M8** (schema L6) | `tolerance`/`pitch` in chiave, conteggio per caso, `checker_version` nei record, provenienza nello schema L6 |
 | C6 — id Qdrant instabili tra riavvii | **M5** (fix) + **M6** (verifica live con restart) | id deterministici da contenuto, offset persistito |
 | C7 — verdetto falsificabile dal codice non fidato | **M5** | Split esecuzione/misura (proposta P5) + test avversariale |
-| C8 — budget CPU non portabile | **M5** (pinning thread) + **M6/M7** (rimisura) | Thread OCC fissati; budget primario wall-clock; rimisura per ambiente |
+| C8 — budget CPU non portabile | **M5** (pinning thread) + **M6/M7** (rimisura) | Thread OCC fissati; budget primario wall-clock; rimisura per ambiente. *[agg. 2026-12-22] Fatta solo la rimisura per ambiente (140 s RunPod, 405 s/25 s Z8, 345 s/10 s Z620); budget wall-clock primario e pinning dei thread non realizzati: decisione aperta* |
 | C9 — sistema integro mai esistito | **M6** (nativo) + **M7** (Docker) | Prima esecuzione end-to-end viva; poi stessa suite nella topologia container reale |
 | C10 — secondari (AnnAssign, CI branch, porte, cleanup, aliasing sweep) | **M5** (quick win) + **M6** (misura aliasing) | Vedi dettaglio fasi |
 | C11 — priorità: L6 vuoto, conferma L2.5 mancante | **M8** (+ conferma L2.5 in M6) | Bootstrap Livello 6, schema formale, primo loop fisico |
@@ -122,6 +135,7 @@ Più: trigger CI esteso ai branch `claude/**`, cleanup di `/exec/parts`
 (verificato con `docker compose config` in M5, esercitato in M7).
 
 Criterio di accettazione M5: gli 8 test nuovi verdi in CI + i 14 esistenti
+*[agg. 2026-12-22: 8 TC, realizzati con 7 script nuovi e 2 estesi; 21 script in CI a fine M5]*
 senza regressioni + verifica indipendente del supervisore (riesecuzione).
 
 ### M6 — Bring-up reale su RunPod (dopo il merge di M5)
@@ -156,6 +170,8 @@ Contenuto:
    `install_vllm.sh` sono versionati in `ops/runpod/`. Il compose resta
    la topologia di M7: `docker-compose.ghcr.yml` è l'override che in M7
    fa `pull` delle immagini GHCR invece di ricostruirle.
+   *[agg. 2026-12-22] In M7 si è usata la build locale; l'override GHCR è incompleto (la Flowise
+   patchata non è pubblicata su GHCR).*
    **vLLM (preferenza dichiarata dall'utente):** a parità di funzione si
    preferisce vLLM — ruolo assegnato: serving dei modelli locali per il
    test Rischio #1 (M6-extra, endpoint OpenAI-compatible su :8700 via
@@ -167,7 +183,8 @@ Contenuto:
 2. **Esecuzione sul pod** (sessione Claude Code *dentro il pod*, vedi §4):
    bring-up, versioning dei chatflow L2 (finalmente esportati in
    `services/flowise/chatflows/` — oggi il chatflow L2 free-code vive solo
-   in un'istanza manuale e quello param/sketch-first non esiste), verifica
+   in un'istanza manuale e quello param/sketch-first non esiste — *[agg. 2026-12-22] versionati
+   entrambi dal run0 di M6*), verifica
    `overrideConfig` temperatura, esecuzione della suite TC-E2E, rimisura
    dei budget (C8) con thread OCC fissati, test di riavvio per C6,
    misura dell'aliasing dello sweep (domanda aperta #1).
@@ -185,9 +202,9 @@ logbook di fase):
 | TC-E2E-2 | Spec confermata → loop completo con `param_first` su GPT reale | Exit 0; record `outcome: PASS` in `retry_log.jsonl` con `spec_key` completa; STEP esistente; GO residuo ≤ 0.5mm³, NO-GO interferenza > 1mm³ |
 | TC-E2E-3 | Spec sabotata (es. `pitch: 0.05`, irrealizzabile) | Loop ≤ 3 tentativi, directive presente nei tentativi 2+, uscita `unrecoverable_virtual`, record collegati per `case_id` |
 | TC-E2E-4 | Codice iniettato con foro Ø7 (bypass L2) | NO-GO senza interferenza → FAIL finale (conferma live di TC-M5-2) |
-| TC-E2E-5 | Fixture L6 + log virtuale indicizzati; **restart del processo stream-agent**; `/reindex` | Conteggio punti nelle due collezioni Qdrant invariato dopo il restart (conferma live di C6); `/chat` risponde con contesto etichettato `[physical]`/`[virtual]` |
+| TC-E2E-5 | Fixture L6 + log virtuale indicizzati; **restart del processo stream-agent**; `/reindex` | Conteggio punti nelle due collezioni Qdrant invariato dopo il restart (conferma live di C6); `/chat` risponde con contesto etichettato `[physical]`/`[virtual]`. *[agg. 2026-12-22] Clausola `/chat` non eseguita né in M6 né in M7: da ripianificare (M8)* |
 | TC-E2E-6 | 2 casi FAIL virtuali + 1 FAIL fisico fixture per la stessa chiave | Orchestratore esce **prima** di chiamare Flowise (0 richieste nei log Flowise) |
-| TC-E2E-7 | Gauge job con budget CPU artificialmente basso | Risultato TIMEOUT **strutturato via HTTP** con `preflight_diagnostics` + `last_checkpoint` (il percorso non è mai stato innescato end-to-end) |
+| TC-E2E-7 | Gauge job con budget CPU artificialmente basso *[agg. 2026-12-22: la leva corretta è `GAUGE_CHECK_TIMEOUT_SECONDS`, il wall-clock del watcher, vedi `logbook_fase6.md` §E2E-7]* | Risultato TIMEOUT **strutturato via HTTP** con `preflight_diagnostics` + `last_checkpoint` (il percorso non è mai stato innescato end-to-end) |
 | TC-E2E-8 | Sweep TC2 completo, thread OCC fissati, 3 ripetizioni | Tempi CPU e wall registrati; nuovo budget = worst-case × 1.5, scritto in `docs/` con fingerprint dell'ambiente |
 | TC-E2E-9 | Difetti sintetici di larghezza decrescente (1.0 → 0.1mm) in un foro noto | Larghezza minima di difetto rilevata dallo sweep a 21 step, documentata (risposta alla domanda aperta #1) |
 
@@ -257,7 +274,7 @@ Configurazione raccomandata (decisa; i costi non sono un vincolo):
 | Voce | Scelta | Motivazione |
 |---|---|---|
 | Cloud | **Secure Cloud** | Affidabilità/persistenza migliore del Community per sessioni lunghe |
-| GPU | **1× RTX 4090 24GB** | Parità di classe con la 3090 di destinazione (24GB); ampio per granite4:1b + embedding; lascia spazio all'extra Rischio #1 (modelli 7–14B) |
+| GPU | **1× RTX 4090 24GB** *[agg. 2026-12-22: usate RTX 3090 (run0) e RTX A6000 (run1); fonte unica `docs/runbook_runpod.md`]* | Parità di classe con la 3090 di destinazione (24GB); ampio per granite4:1b + embedding; lascia spazio all'extra Rischio #1 (modelli 7–14B) |
 | Datacenter | **EU con supporto Network Volume** (es. `EU-RO-1` — verificare in creazione che il DC scelto offra sia 4090 sia network volume: il volume è vincolato al datacenter) | Latenza e residenza dati |
 | Container disk | **60 GB** | CadQuery/OCP ~3GB, modelli Ollama, node_modules Flowise, margine |
 | **Network Volume** | **`caliper-artifacts`, 100 GB, montato su `/workspace`** | È la "cartella specifica" persistente: sopravvive allo spegnimento del pod |
@@ -277,7 +294,7 @@ Cosa deve fare l'utente (unico prerequisito umano di M6, ~15 minuti):
 creare il Network Volume `caliper-artifacts` (100GB) nel DC scelto, creare
 il template con i parametri della tabella, caricare i Secrets, avviare il
 pod quando la sessione di preparazione dichiara `ops/runpod/` pronto.
-Stima costi: ~0,7–0,9 $/h di pod + ~7 $/mese di volume — una sessione M6
+Stima costi *[agg. 2026-12-22: stima iniziale, fonte unica `docs/runbook_runpod.md`]*: ~0,7–0,9 $/h di pod + ~7 $/mese di volume — una sessione M6
 completa costa nell'ordine di 5–15 $.
 
 ## 5. Protocollo di harvest — nessun output perso
@@ -334,6 +351,8 @@ dal 24  M7 (RTX 3090, Docker reale) ──────────────�
   nessuna istanza).
 - Le sessioni **non aprono PR e non mergiano**: pushano il branch,
   commentano l'issue, il supervisore verifica, l'utente decide il merge.
+  *[agg. 2026-12-22] Regola superata da `CLAUDE.md`, direttiva 3: PR create su richiesta
+  dell'utente, merge solo dell'utente; gli handoff sono file in `docs/` oltre che commenti.*
 
 ## 7. Rischi di questo piano (dichiarati)
 
@@ -345,7 +364,9 @@ dal 24  M7 (RTX 3090, Docker reale) ──────────────�
   rischio è mitigato pinnando le stesse versioni dei Dockerfile/compose
   (`cadquery==2.8.0`, immagini Flowise/Qdrant pinnate — il pinning di
   Flowise, oggi `latest`, va fatto in M5) e dichiarando ogni divergenza nel
-  fingerprint.
+  fingerprint. *[agg. 2026-12-22] Flowise pinnato in M5 (3.1.4) e patchato in M7; nel compose
+  restano `:latest` qdrant, ollama, docker-socket-proxy e prusacli, mentre l'immagine pod li pinna:
+  divergenza aperta.*
 - **La generazione L2 reale può semplicemente fallire spesso** (è la prima
   volta): il piano lo tratta come *dato*, non come fallimento del piano —
   i tassi per strategia (`free_code` vs `param_first`) finiscono nel log
@@ -358,4 +379,5 @@ dal 24  M7 (RTX 3090, Docker reale) ──────────────�
 ---
 
 *Piano scritto il 2026-08-21 dalla sessione di supervisione (review issue
-#15), su `claude/review-tecnica`. Handoff M5: `docs/handoff_m5.md`.*
+#15), su `claude/review-tecnica`. Handoff M5: `docs/handoff_m5.md`.
+Ultimo allineamento dello stato: 2026-12-22 @ `d8fcd55` (audit della documentazione).*
