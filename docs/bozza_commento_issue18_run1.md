@@ -2,7 +2,7 @@
 
 ## M6 run1 — SIGSEGV risolto, 9/9 TC-E2E eseguiti
 
-Branch: [`claude/m6-rerun-run1`](https://github.com/danielesalpietro/caliper-cad/tree/claude/m6-rerun-run1) (parte da `develop`@`de8d4fb`, che include tutto il run0; poi mergiato `claude/executor-knobs-run1`). Logbook completo: [`docs/logbook_fase6.md`](https://github.com/danielesalpietro/caliper-cad/blob/claude/m6-rerun-run1/docs/logbook_fase6.md). Harvest finale **verde** (`retry_log.jsonl` popolato da generazioni reali).
+Branch: `claude/m6-rerun-run1` (*[agg. 2026-12-21] branch cancellato dopo il merge: il lavoro è in `develop` via [PR #26](https://github.com/danielesalpietro/caliper-cad/pull/26)*) (parte da `develop`@`de8d4fb`, che include tutto il run0; poi mergiato `claude/executor-knobs-run1`). Logbook completo: [`docs/logbook_fase6.md`](logbook_fase6.md). Harvest finale **verde** (`retry_log.jsonl` popolato da generazioni reali).
 
 ### Bootstrap automatico — verificato, 2 bug reali trovati e documentati
 

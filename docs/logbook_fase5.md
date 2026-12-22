@@ -2,7 +2,8 @@
 
 Vedi [`logbook.md`](logbook.md) per il quadro generale e
 [`review_tecnica.md`](review_tecnica.md) (issue [#15](https://github.com/danielesalpietro/caliper-cad/issues/15))
-per la specifica completa di ogni criticita' (C1-C8, C10) chiusa qui.
+per la specifica completa di ogni criticita' (C1-C8, C10) affrontata qui
+(chiuse C1-C7 e C10; C8 rinviata a M6/M7, vedi §"Riserve oneste").
 Handoff completo: [`handoff_m5.md`](handoff_m5.md), issue
 [#17](https://github.com/danielesalpietro/caliper-cad/issues/17).
 
