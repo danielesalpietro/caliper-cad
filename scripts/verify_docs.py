@@ -54,9 +54,19 @@ LIVE_DOCS = [
 NOT_VERSIONED = {
     "services/orchestrator/retry_log.jsonl": "output di runtime, ignorato da git (retry_policy.py)",
     "config/gauges/pin_D8_GO/NOGO_clearance.step": "abbreviazione in prosa di due file GO e NOGO",
+    "scripts/04_check_docs.sh": "previsto da F2.3, mai creato: sostituito da scripts/verify_docs.py (#48)",
+}
+
+# file che un piano prevede di creare (D1): citarli è lecito finché non esistono.
+# Quando esistono, D1 fallisce e chiede di toglierli da qui (l'elenco si svuota da solo).
+PLANNED = {
+    "scripts/install-hooks.sh": "F2.2 del piano di adeguamento",
+    "scripts/README.md": "F2.6 del piano di adeguamento",
+    ".github/pull_request_template.md": "F2.7 del piano di adeguamento",
 }
 
 REPO_TOP = ("services/", "ops/", "docs/", "config/", "bench/", ".github/", "scripts/", "runs/")
+assert all(t.startswith(REPO_TOP) for t in PLANNED), "PLANNED fuori da REPO_TOP: non verrebbe mai controllato"
 
 
 def read(rel):
@@ -89,7 +99,8 @@ def _clean(target):
 
 
 def check_d1():
-    errors = []
+    errors = [f"PLANNED: `{t}` ora esiste ({why}): toglierlo da PLANNED in scripts/verify_docs.py"
+              for t, why in PLANNED.items() if (ROOT / t).exists()]
     for rel in md_files():
         if rel.startswith(D1_EXEMPT):
             continue
@@ -106,7 +117,8 @@ def check_d1():
                 errors.append(f"{rel}: link rotto ({m.group(1)})")
         for m in TICK_RE.finditer(text):
             t = _clean(m.group(1))
-            if not t.startswith(REPO_TOP) or any(c in t for c in "<>*{}$…") or t in NOT_VERSIONED:
+            if not t.startswith(REPO_TOP) or any(c in t for c in "<>*{}$…") or t in NOT_VERSIONED \
+                    or t in PLANNED:
                 continue
             if not ((ROOT / t).exists() or (base / t).exists()):
                 errors.append(f"{rel}: percorso citato inesistente (`{m.group(1)}`)")
