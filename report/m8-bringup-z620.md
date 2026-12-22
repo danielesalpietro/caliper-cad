@@ -1,9 +1,11 @@
 # Report WO-M8.0 — bring-up dello stack sul nodo Z620 del POD AI
 
-> **Fa fede** sui fatti di WO-M8.0. Stato: **in corso**. Fatti: stack, smoke, isolamento, budget e prove senza GPT (c, d), TC-E2E-1, 4 e 7.
-> Mancano TC-E2E-1..7 (G-PAY, OK dell'utente) e la mappatura finale delle porte. Aggiornato al 21/12/2026.
+> **Fa fede** sui fatti di WO-M8.0. Stato: **criteri di chiusura soddisfatti, in attesa del gate del
+> Supervisor**. Verificati: stack, smoke, isolamento, budget, prove senza GPT (c, d), **TC-E2E-1..7 tutti verdi**
+> e mappatura finale delle porte consegnata a `hpc`. Aggiornato al 22/12/2026 (UTC).
 > Dettaglio cronologico: [`../logbook/2026-12-20-wo-m8-0-bringup-z620.md`](../logbook/2026-12-20-wo-m8-0-bringup-z620.md),
-> [`../logbook/2026-12-21-wo-m8-0-bringup-z620.md`](../logbook/2026-12-21-wo-m8-0-bringup-z620.md).
+> [`../logbook/2026-12-21-wo-m8-0-bringup-z620.md`](../logbook/2026-12-21-wo-m8-0-bringup-z620.md),
+> [`../logbook/2026-12-22-wo-m8-0-bringup-z620.md`](../logbook/2026-12-22-wo-m8-0-bringup-z620.md).
 > Privacy (repo pubblico): niente IP, hostname, percorsi o porte del nodo; «porte assegnate da hpc».
 
 ## Oggetto e fuori ambito
@@ -16,7 +18,8 @@
 
 - **G-LIVE**: esito osservato dal vivo nell'ambiente di destinazione, con logbook per TC.
 - **G-PAY**: checklist pre-accensione compilata prima di ogni run a pagamento (qui: le chiamate GPT della
-  suite TC-E2E), con OK dell'utente dato in questa sessione. **Non ancora dato.**
+  suite TC-E2E), con OK dell'utente dato in questa sessione. **Dato dall'utente nella sessione esecutrice**;
+  chiave inserita dall'utente sul nodo, mai in chat.
 - **GO di `hpc`**: ricevuto direttamente dall'esecutrice (20/12 deploy; 21/12 ripresa, nome di progetto
   `caliper_m8`, finestra dello sweep).
 
@@ -60,7 +63,11 @@ Fingerprint completo: [`../runs/20261221-001605-m8-sweep/env_fingerprint.txt`](.
 | E2E-1 — L2.5 dal vivo | PASS 3/3: `{thread, M6, pitch 1, tolerance 0.3}`, `tolerance_type`/`measured_as` vuoti (identico a M7) | 🟢 |
 | E2E-4 — foro liscio Ø7, bypass L2 | PASS: `/verify` PASS, GO e NO-GO 0,0 mm³; NO-GO senza interferenza → FAIL finale per C2 (regola letta nel codice ⚪) | 🟢 |
 | E2E-7 — TIMEOUT strutturato | PASS: `TIMEOUT` via HTTP a 5,1 s con `preflight_diagnostics` e `last_checkpoint` (step 0/21); override rimosso e verificato | 🟢 |
-| E2E-2, E2E-3 (GPT) ed E2E-5, E2E-6 (dipendono dai loro record) | **non eseguiti**: OK dell'utente dato, manca la `OPENAI_API_KEY` sul nodo | — |
+| E2E-2 — `param_first` con GPT reale | PASS al tentativo 1/3 in 62 s: `/verify` PASS, STEP esportato, GO **0,305925 mm³**, NO-GO **20,158069 mm³** (identici a M6/M7), record `PASS` con `spec_key` completa | 🟢 |
+| E2E-3 — `pitch 0.05` | PASS sui criteri meccanici: 2 tentativi, `RETRY_GENERIC` al 2°, uscita anticipata, `unrecoverable_virtual`, un `case_id`; causa confermata a mano: SIGKILL a 10,05 s di CPU (budget, non geometria) | 🟢 |
+| E2E-5 — restart dello stream-agent | PASS: punti Qdrant 1 (L6) / 3 (virtuale) prima e dopo `docker restart` e reindex, nessun duplicato; offset ripreso dal disco (1683 byte = dimensione del log) | 🟢 |
+| E2E-6 — esclusione senza Flowise | PASS: «2 fallimenti virtuali >= soglia 2, corroborati … — esclusione applicata», generazione non avviata, righe `/api/v1/` di Flowise 23 → 23 | 🟢 |
+| Mappatura finale delle porte (passo h) | consegnata a `hpc` (registro del POD, non qui): 8 porte assegnate, tutte su 127.0.0.1 | 🟢 |
 
 ### Budget CPU (passo f, E2E-8 sul Z620) 🟢
 
@@ -94,18 +101,28 @@ stati un budget largo ma non misurato.
 
 ## Riserve
 
-- `CALIPER_CPU_LIMIT_S=10` è tarato sul caso base. Il caso pesante di E2E-3 (`pitch 0,05`) quasi certamente
-  fallirà per budget (SIGKILL) e non per invalidità geometrica: stessa riserva di M6 e M7, decisione già
-  lasciata aperta al Supervisor.
-- Primo caricamento a freddo di `granite4:1b`: **144 s**. Può far scadere il timeout del primo E2E-1 via
-  Flowise: va misurato con un warm-up dichiarato prima della suite.
+- `CALIPER_CPU_LIMIT_S=10` è tarato sul caso base. Il caso pesante di E2E-3 (`pitch 0,05`) **fallisce per
+  budget** (SIGKILL a 10,05 s, osservato) e non per invalidità geometrica: stessa riserva di M6 e M7,
+  decisione lasciata aperta al Supervisor.
+- E2E-4: il verdetto finale «NO-GO senza interferenza → FAIL» non è calcolato dal loop (test a API dirette,
+  come da specifica); è la regola letta nel codice ⚪.
+- Primo caricamento a freddo di `granite4:1b`: **144 s** al primo avvio sui volumi vergini, 5–6 s nelle
+  sessioni successive. Nella suite non ha causato timeout.
+- `/health` dello stream-agent riporta i record letti dal processo corrente, non i punti indicizzati: dopo un
+  restart mostra 0 virtuali anche se Qdrant ne ha 3. Può trarre in inganno chi lo usa come prova di
+  persistenza (⚪ lettura del codice, `app.py:382`).
 - La GPU è condivisa: in caso di contesa `hpc` può chiedere di rilasciare la VRAM (keep_alive di Ollama
   5 min).
 
 ## Debito tecnico e rischi noti
 
-- TC-E2E-2, 3, 5, 6 non eseguiti: OK dell'utente dato (21/12), manca la `OPENAI_API_KEY` nel `.env` del nodo,
-  inserita dall'utente.
+- Sul nodo restano dati di test: due fixture di M7 nel `dataset` e 5 record nel log virtuale, utili per
+  rieseguire i TC. La pulizia passa dal GO di `hpc`; i record di `pitch 0.05` mantengono attiva l'esclusione per
+  quella spec.
+- La chiave OpenAI sul nodo sta nel `.env` (600) e in un file della home dell'utente (portato da 664 a 600 in
+  sessione). Conservazione o rimozione del file e rotazione: decide l'utente.
+- E2E-6: due chiamate GPT in più rispetto al piano, per una preparazione non riletta prima di agire (logbook
+  22/12, «Insuccessi e correzioni»).
 - Immagini di terzi non pinnate (`ollama:latest`, `open-webui:main`, `qdrant:latest`,
   `docker-socket-proxy:latest`, `prusacli:latest`).
 - Il default della dashboard passa da bind implicito a `0.0.0.0` esplicito: probabile perdita del bind IPv6
