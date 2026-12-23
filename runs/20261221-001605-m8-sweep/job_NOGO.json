@@ -1,0 +1,1 @@
+{"gauge_check":{"part_step_path":"e2e2_M6_ref.step","gauge_step_path":"thread_M6_NOGO_ISO68-1.step","mode":"sweep","part_source":"models","sweep":{"steps":21,"start_offset_mm":0.0,"end_offset_mm":8.0,"pitch_mm":1.0}}}

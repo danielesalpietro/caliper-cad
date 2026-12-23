@@ -1,0 +1,1 @@
+{"returncode": -9, "wall_s": 9.3, "cpu_children_s": 10.05, "CALIPER_CPU_LIMIT_S": "10", "status_file": false, "stderr_tail": ""}

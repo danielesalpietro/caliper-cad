@@ -118,7 +118,10 @@ services:
     networks: [caliper-ai]
     ports:
       # [M5, C10] Bind 127.0.0.1 — vedi nota su qdrant sopra.
-      - "127.0.0.1:8500:8500"
+      # [M8, WO-M8.0] Solo la porta host e' parametrizzata (nodi condivisi
+      # del POD AI, porte assegnate da hpc); dentro la rete Docker resta
+      # 8500. Default invariato.
+      - "127.0.0.1:${STREAM_AGENT_PORT:-8500}:8500"
     environment:
       OLLAMA_BASE_URL: http://ollama:11434
       QDRANT_URL: http://qdrant:6333
@@ -163,7 +166,9 @@ services:
       # da chiunque la raggiunga (/verify esegue exec(code), vedi
       # run_and_measure.py). Nessun servizio esterno all'host deve
       # poterla raggiungere.
-      - "127.0.0.1:8600:8600"
+      # [M8, WO-M8.0] Solo la porta host e' parametrizzata; VERIFIER_URL
+      # interno (http://verifier:8600) invariato. Default invariato.
+      - "127.0.0.1:${VERIFIER_PORT:-8600}:8600"
     volumes:
       - verifier_exec:/exec
     depends_on:
@@ -205,8 +210,11 @@ services:
     environment:
       CALIPER_AS_LIMIT_MB: "16384"
       CALIPER_STACK_LIMIT_MB: "2"
-      CALIPER_CPU_LIMIT_S: "25"
-      GAUGE_CHECK_CPU_LIMIT_SECONDS: "405"
+      # [M8, WO-M8.0] Budget CPU overridabili via .env (direttiva 2: si
+      # rimisurano su ogni nuovo nodo, es. i 12 thread del Z620 contro i
+      # 32 core della Z8). Default = valori M7 sopra, invariati.
+      CALIPER_CPU_LIMIT_S: "${CALIPER_CPU_LIMIT_S:-25}"
+      GAUGE_CHECK_CPU_LIMIT_SECONDS: "${GAUGE_CHECK_CPU_LIMIT_SECONDS:-405}"
     volumes:
       - verifier_exec:/exec
       - ${DATA_DIR:-./data}/models:/models:ro
@@ -364,7 +372,13 @@ services:
     restart: unless-stopped
     networks: [caliper-ai, caliper-public]
     ports:
-      - "${DASHBOARD_PORT:-8000}:8000"
+      # [M8, WO-M8.0] Indirizzo di bind proprio, NON PUBLIC_ACCESS: la
+      # dashboard non e' mai gated da PUBLIC_ACCESS (scelta esplicita, vedi
+      # CLAUDE.md §1: un OFF da remoto toglierebbe l'accesso al pannello che
+      # dovrebbe rimetterlo ON). Default 0.0.0.0 = comportamento invariato
+      # (prima "${DASHBOARD_PORT}:8000", tutte le interfacce); su un nodo
+      # condiviso si imposta 127.0.0.1.
+      - "${DASHBOARD_BIND:-0.0.0.0}:${DASHBOARD_PORT:-8000}:8000"
     environment:
       FLOWISE_PORT: ${FLOWISE_PORT:-3000}
       OPEN_WEBUI_PORT: ${OPEN_WEBUI_PORT:-3010}

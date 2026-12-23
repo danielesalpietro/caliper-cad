@@ -1,0 +1,172 @@
+-> Preset applicato:
+{
+  "feature": "thread",
+  "nominal": "M6",
+  "pitch": 1.0,
+  "tolerance": 0.3,
+  "thread_standard": "ISO 68-1",
+  "thread_profile_angle_deg": 60,
+  "tolerance_type": "diametrale",
+  "dimensional_check": "gauge",
+  "engagement_length_mm": 8.0
+}
+-> Collaudo Go/No-Go attivo per questa feature (mode=sweep, gauge=thread_M6_GO_ISO68-1.step, nogo=thread_M6_NOGO_ISO68-1.step)
+-> Strategia L2: param_first
+-> Memoria del collaudo virtuale (spec_key={"feature": "thread", "l2_strategy": "param_first", "nominal": "M6", "pitch": 1.0, "thread_standard": "ISO 68-1", "tolerance": 0.3, "tolerance_type": "diametrale"}): 0 fallimento/i virtuale/i per questa strategia (< soglia 2) — nessuna esclusione.
+-> Chatflow L2: 8fdd094d-1007-4212-8f69-789d494cc207
+-> case_id: 956b4f39-a9b6-4492-ac2d-76608ee43f61
+
+=== Tentativo 1/3 (temperature=0.0) ===
+-> Genero il codice (Livello 2, strategia=param_first)...
+
+--- Codice generato ---
+import cadquery as cq
+
+# Profilo a V compilato da vincoli sketch-first (M3) — punti/linee
+# dichiarati in sketch_compiler.compile_thread_sketch_to_code(), stessa
+# forma di config/gauges/generate_thread_gauge.build_thread_plug() ma
+# tracciata dinamicamente dalla topologia dello sketch invece che da tre
+# .lineTo() fissi. CUT_OVERLAP_MM applicato ai punti di cresta per la
+# stessa ragione di stabilizzazione OCC di generate_thread_gauge.py.
+_profile = (
+    cq.Workplane("XZ")
+    .moveTo(3.05, -0.5)
+    .lineTo(2.133974596215561, 0.0)
+    .lineTo(3.05, 0.5)
+    .close()
+)
+_path = cq.Wire.makeHelix(pitch=1, height=8, radius=3.0)
+_groove = _profile.sweep(_path, isFrenet=True)
+_thread_pin = cq.Workplane("XY").circle(3.0).extrude(8).cut(_groove)
+
+_host = (
+    cq.Workplane("XY")
+    .box(10, 10, 8, centered=(True, True, False))
+)
+result = _host.cut(_thread_pin)
+
+
+-> Verifico (Livello 3)...
+
+--- Esito verifica ---
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "python_syntax",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "cadquery_import",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "result_variable",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "execution_and_geometry",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "measurements": {
+    "is_valid": true,
+    "bbox_x_mm": 10.0,
+    "bbox_y_mm": 10.0,
+    "bbox_z_mm": 8.0
+  },
+  "dimensional_check": {
+    "mode": "gauge_sanity",
+    "nominal_mm": 6.0,
+    "engagement_length_mm": 8.0,
+    "bbox_x_mm": 10.0,
+    "bbox_y_mm": 10.0,
+    "bbox_z_mm": 8.0,
+    "status": "PASS",
+    "errors": []
+  },
+  "generated_part_step_path": "cf409469-86c0-4942-85ff-765e19ebb2ed.step"
+}
+
+-> Collaudo Go/No-Go (gauge-check, calibro GO)...
+
+--- Esito gauge-check ---
+{
+  "status": "PASS",
+  "gauge_check": {
+    "status": "PASS",
+    "mode": "sweep",
+    "part_step_path": "cf409469-86c0-4942-85ff-765e19ebb2ed.step",
+    "part_source": "generated",
+    "gauge_step_path": "thread_M6_GO_ISO68-1.step",
+    "interference_volume_mm3": 0.305925,
+    "preflight_diagnostics": {
+      "part_face_count": 19,
+      "part_edge_count": 47,
+      "part_topology_check": "ok",
+      "max_entity_tolerance_mm": 1e-05,
+      "gauge_face_count": 15,
+      "gauge_edge_count": 35,
+      "gauge_topology_check": "ok"
+    },
+    "source": "virtual",
+    "sweep": {
+      "helical": true,
+      "pitch_mm": 1.0,
+      "start_offset_mm": 0.0,
+      "end_offset_mm": 8.0,
+      "steps_total": 21,
+      "steps_completed": 21,
+      "first_interference_step": null,
+      "volume_epsilon_mm3": 0.5
+    }
+  },
+  "error": null
+}
+
+-> Collaudo Go/No-Go (gauge-check, calibro NO-GO — deve interferire)...
+
+--- Esito gauge-check (NO-GO) ---
+{
+  "status": "FAIL",
+  "gauge_check": {
+    "status": "FAIL",
+    "mode": "sweep",
+    "part_step_path": "cf409469-86c0-4942-85ff-765e19ebb2ed.step",
+    "part_source": "generated",
+    "gauge_step_path": "thread_M6_NOGO_ISO68-1.step",
+    "interference_volume_mm3": 20.158069,
+    "preflight_diagnostics": {
+      "part_face_count": 19,
+      "part_edge_count": 47,
+      "part_topology_check": "ok",
+      "max_entity_tolerance_mm": 1e-05,
+      "gauge_face_count": 15,
+      "gauge_edge_count": 35,
+      "gauge_topology_check": "ok"
+    },
+    "source": "virtual",
+    "sweep": {
+      "helical": true,
+      "pitch_mm": 1.0,
+      "start_offset_mm": 0.0,
+      "end_offset_mm": 8.0,
+      "steps_total": 21,
+      "steps_completed": 1,
+      "first_interference_step": 0,
+      "volume_epsilon_mm3": 0.5
+    }
+  },
+  "error": null
+}
+
+=== PASS al tentativo 1/3 (/verify + GO + NO-GO) ===
+
+real	1m0.477s
+user	0m0.036s
+sys	0m0.013s
+exit=0

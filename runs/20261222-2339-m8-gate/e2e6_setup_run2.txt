@@ -1,0 +1,151 @@
+-> Preset applicato:
+{
+  "feature": "thread",
+  "nominal": "M6",
+  "pitch": 0.05,
+  "thread_standard": "ISO 68-1",
+  "thread_profile_angle_deg": 60,
+  "tolerance_type": "diametrale",
+  "dimensional_check": "gauge",
+  "engagement_length_mm": 8.0
+}
+-> Collaudo Go/No-Go attivo per questa feature (mode=sweep, gauge=thread_M6_GO_ISO68-1.step, nogo=thread_M6_NOGO_ISO68-1.step)
+-> Strategia L2: param_first
+-> Memoria del collaudo virtuale (spec_key={"feature": "thread", "l2_strategy": "param_first", "nominal": "M6", "pitch": 0.05, "thread_standard": "ISO 68-1", "tolerance": null, "tolerance_type": "diametrale"}): 1 fallimento/i virtuale/i per questa strategia (< soglia 2) — nessuna esclusione.
+-> Chatflow L2: 8fdd094d-1007-4212-8f69-789d494cc207
+-> case_id: 8f200bae-3d06-48d2-acfb-45b82cb293dd
+
+=== Tentativo 1/3 (temperature=0.0) ===
+-> Genero il codice (Livello 2, strategia=param_first)...
+
+--- Codice generato ---
+import cadquery as cq
+
+# Profilo a V compilato da vincoli sketch-first (M3) — punti/linee
+# dichiarati in sketch_compiler.compile_thread_sketch_to_code(), stessa
+# forma di config/gauges/generate_thread_gauge.build_thread_plug() ma
+# tracciata dinamicamente dalla topologia dello sketch invece che da tre
+# .lineTo() fissi. CUT_OVERLAP_MM applicato ai punti di cresta per la
+# stessa ragione di stabilizzazione OCC di generate_thread_gauge.py.
+_profile = (
+    cq.Workplane("XZ")
+    .moveTo(3.05, -0.025)
+    .lineTo(2.956698729810778, 0.0)
+    .lineTo(3.05, 0.025)
+    .close()
+)
+_path = cq.Wire.makeHelix(pitch=0.05, height=8, radius=3.0)
+_groove = _profile.sweep(_path, isFrenet=True)
+_thread_pin = cq.Workplane("XY").circle(3.0).extrude(8).cut(_groove)
+
+_host = (
+    cq.Workplane("XY")
+    .box(10, 10, 8, centered=(True, True, False))
+)
+result = _host.cut(_thread_pin)
+
+
+-> Verifico (Livello 3)...
+
+--- Esito verifica ---
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "python_syntax",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "cadquery_import",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "result_variable",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "execution_and_geometry",
+      "status": "FAIL",
+      "detail": "il processo non fidato non ha prodotto uno stato di esportazione leggibile"
+    }
+  ],
+  "measurements": null,
+  "dimensional_check": null,
+  "generated_part_step_path": null
+}
+
+=== Tentativo 2/3 (temperature=0.3) ===
+-> directive: RETRY_GENERIC — None
+-> Genero il codice (Livello 2, strategia=param_first)...
+
+--- Codice generato ---
+import cadquery as cq
+
+# Profilo a V compilato da vincoli sketch-first (M3) — punti/linee
+# dichiarati in sketch_compiler.compile_thread_sketch_to_code(), stessa
+# forma di config/gauges/generate_thread_gauge.build_thread_plug() ma
+# tracciata dinamicamente dalla topologia dello sketch invece che da tre
+# .lineTo() fissi. CUT_OVERLAP_MM applicato ai punti di cresta per la
+# stessa ragione di stabilizzazione OCC di generate_thread_gauge.py.
+_profile = (
+    cq.Workplane("XZ")
+    .moveTo(3.05, -0.025)
+    .lineTo(2.956698729810778, 0.0)
+    .lineTo(3.05, 0.025)
+    .close()
+)
+_path = cq.Wire.makeHelix(pitch=0.05, height=8, radius=3.0)
+_groove = _profile.sweep(_path, isFrenet=True)
+_thread_pin = cq.Workplane("XY").circle(3.0).extrude(8).cut(_groove)
+
+_host = (
+    cq.Workplane("XY")
+    .box(10, 10, 8, centered=(True, True, False))
+)
+result = _host.cut(_thread_pin)
+
+
+-> Verifico (Livello 3)...
+
+--- Esito verifica ---
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "python_syntax",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "cadquery_import",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "result_variable",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "execution_and_geometry",
+      "status": "FAIL",
+      "detail": "il processo non fidato non ha prodotto uno stato di esportazione leggibile"
+    }
+  ],
+  "measurements": null,
+  "dimensional_check": null,
+  "generated_part_step_path": null
+}
+
+=== Uscita anticipata: stesso errore/directive ripetuto 2 volte consecutive (il processo non fidato non ha prodotto uno stato di esportazione leggibile) ===
+
+=== final_status: unrecoverable_virtual (case_id=8f200bae-3d06-48d2-acfb-45b82cb293dd, source=virtual) ===
+-> Richiede intervento umano (fallback gia' previsto per la Fase A).
+
+real	0m23.312s
+user	0m0.025s
+sys	0m0.023s
+exit=1

@@ -1,0 +1,17 @@
+-> Preset applicato:
+{
+  "feature": "thread",
+  "nominal": "M6",
+  "pitch": 0.05,
+  "thread_standard": "ISO 68-1",
+  "thread_profile_angle_deg": 60,
+  "tolerance_type": "diametrale",
+  "dimensional_check": "gauge",
+  "engagement_length_mm": 8.0
+}
+-> Collaudo Go/No-Go attivo per questa feature (mode=sweep, gauge=thread_M6_GO_ISO68-1.step, nogo=thread_M6_NOGO_ISO68-1.step)
+-> Strategia L2: param_first
+-> Memoria del collaudo virtuale (spec_key={"feature": "thread", "l2_strategy": "param_first", "nominal": "M6", "pitch": 0.05, "thread_standard": "ISO 68-1", "tolerance": null, "tolerance_type": "diametrale"}): 2 fallimenti virtuali >= soglia 2, corroborati da almeno un fallimento fisico (Livello 6) sulla stessa strategia — esclusione applicata.
+
+=== Strategia scartata dalla memoria del collaudo virtuale — generazione NON avviata. ===
+exit=1

@@ -1,0 +1,6 @@
+CALIPER_AS_LIMIT_MB=16384
+CALIPER_CPU_LIMIT_S=10
+CALIPER_STACK_LIMIT_MB=2
+GAUGE_CHECK_CPU_LIMIT_SECONDS=345
+none running ghcr.io/danielesalpietro/caliper-verifier-executor:git-f53d3e7
+verify sanity: PASS
