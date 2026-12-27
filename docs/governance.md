@@ -208,4 +208,5 @@ Le scelte esplicite precedenti restano valide e tracciate nella loro sede: nessu
 | D10 | Controllo di accesso per `/api/generate` | rinviato per scelta esplicita | #35 |
 | D11 | Generalizzazione del dominio geometrico (un solo `operation.type`, preset `defined: false`) | review a 360° da fare con l'utente | #36 |
 | D12 | N casi storici da registrare nello schema L6 per chiudere M8 | da decidere con l'utente | #20 |
+| D14 | Fusion 360 come controllo indipendente del collaudo virtuale (seconda fonte, mai gate): adottarlo, consenso al cloud Autodesk, priorità di WO-FUS.1 | proposta del Supervisor (27/12/2026), in attesa dell'utente | `docs/proposta_d14_fusion360.md` |
 Ogni decisione aperta avrà una issue con label `decisione-utente` (fase F4).
