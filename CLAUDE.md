@@ -118,8 +118,11 @@ nomina un gate ne ripete la definizione (`docs/governance.md` §4).
   `CHANGELOG.md` §M7+.
 - **Post-beta.1** (PR #38, merge 31/08/2026): porte host parametrizzate, `restart: unless-stopped` uniforme —
   fonte `CHANGELOG.md` §Unreleased.
-- **Decisioni aperte** D7–D12 e D14 (modello L2.5, barriera `apply_preset`, `CALIPER_CPU_LIMIT_S`, #35, #36, N casi
-  storici di M8, Fusion 360 come seconda fonte): `docs/governance.md` §7.2. Decisa D13 (20/12/2026): test sul POD AI in una finestra di `hpc`.
+- **Decisioni aperte** D7–D12 (modello L2.5, barriera `apply_preset`, `CALIPER_CPU_LIMIT_S`, #35, #36, N casi
+  storici di M8): `docs/governance.md` §7.2. Decisa D13 (20/12/2026): test sul POD AI in una finestra di `hpc`.
+  Decisa D14 (27/12/2026): Fusion 360 come seconda fonte del collaudo virtuale, mai gate, con etichetta
+  propria e separata da OCC e 📐 anche nei dati di sviluppo e addestramento; WO-FUS.1 in parallelo a M8
+  (`docs/proposta_d14_fusion360.md` §5).
 
 ## 8. Mappa dei documenti — leggi PRIMA di toccare
 

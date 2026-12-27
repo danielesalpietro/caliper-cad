@@ -1,6 +1,6 @@
 # Proposta D14 — Fusion 360 come controllo indipendente del collaudo virtuale
 
-> Stato: **proposta**, decisione aperta dell'utente (`docs/governance.md` §7.2). Scritta dal Supervisor il
+> Stato: **decisa** il 27/12/2026 (§5; `docs/governance.md` §7.1). Scritta dal Supervisor il
 > 27/12/2026 su richiesta dell'utente. Il §3 raccoglie le risposte della sessione locale «Connessione
 > Fusion360», attiva dal 26/12/2026.
 
@@ -91,7 +91,7 @@ server «Autodesk_Fusion» è disponibile nell'app desktop, non nel registro.
 
 ## 4. Work order che ne deriverebbe
 
-**WO-FUS.1 — concordanza OCC↔Fusion sui calibri** (opzionale, dopo WO-M8.1):
+**WO-FUS.1 — concordanza OCC↔Fusion sui calibri** (in parallelo a M8, D14c):
 
 - input versionato, con SHA-256 ricalcolati prima di ogni prova:
   - pezzo di E2E-2 di M6, `runs/20260822-182307-tc-e2/workspace/caliper-runs/20260822-182307-tc-e2/parts/` (volumi OCC
@@ -110,11 +110,27 @@ server «Autodesk_Fusion» è disponibile nell'app desktop, non nel registro.
 - ogni prova in un documento Fusion nuovo, mai salvato; versione di Fusion registrata con ogni esito;
 - gate: nessuno; un logbook per caso con input, comando e output reale.
 
-## 5. Decisioni per l'utente
+## 5. Decisioni dell'utente (27/12/2026)
 
-- **D14a:** adottare Fusion come seconda fonte non vincolante (U1, eventualmente U2–U4)? Sì o no.
-- **D14b:** consenso a caricare sul cloud Autodesk gli STEP di CALIPER e, per U3, quelli di Forge-QRNG.
-- **D14c:** priorità di WO-FUS.1 rispetto a M8: dopo WO-M8.1, oppure in parallelo.
+- **D14a — sì.** Fusion entra come seconda fonte non vincolante, «soprattutto in fase di sviluppo e
+  addestramento per rendere migliori i nostri risultati futuri» (parole dell'utente). Conseguenze per il
+  metodo:
+  - resta **mai gate**: un esito Fusion non promuove né boccia un pezzo; una discordanza apre un finding;
+  - quando un esito Fusion entra in un dato usato per sviluppo o addestramento (memoria L6/L7, casi di
+    taratura, confronto tra modelli), porta l'etichetta «🟢 Fusion 360 (versione)» ed è tenuto **separato**
+    dall'esito OCC e dalla misura fisica 📐, mai fuso con essi né usato come loro sostituto;
+  - la misura fisica resta l'unica verità sul pezzo stampato (G-PHYS).
+- **D14b — sì.** Consenso a caricare sul cloud Autodesk gli STEP di CALIPER e, per U3/WO-QRNG.1, quelli di
+  Forge-QRNG. Restano le regole di riservatezza del §2.3: nei documenti Fusion nessun nome di nodo,
+  indirizzo, percorso del POD AI o segreto.
+- **D14c — in parallelo a M8**, scelta del Supervisor su delega dell'utente. Motivi ⚪: WO-FUS.1 gira sul PC
+  dell'utente, non chiede una finestra a `hpc` né GPU, non costa run a pagamento e non tocca i file di
+  WO-M8.1 (schema L6 e validatore). Vincolo: finché lo schema L6 di WO-M8.1 non esiste, la tabella di
+  concordanza va in `report/` in formato provvisorio dichiarato e si migra nello schema quando è pronto.
+  Il primo passo resta la prova dell'import STEP e della catena completa (§4).
+
+L'avvio di WO-FUS.1 richiede comunque il GO dell'utente **direttamente** nella sessione che lo esegue
+(`docs/governance.md` §5.2): un GO riferito dal Supervisor non vale.
 
 ## Debito tecnico e rischi noti
 
@@ -126,3 +142,9 @@ server «Autodesk_Fusion» è disponibile nell'app desktop, non nel registro.
   sotto il nostro controllo.
 - Le intersezioni di prova di Fusion sono ripetibili su solidi semplici (3/3 identiche 🟢 riferito); sui
   filetti, con superfici elicoidali e casi quasi tangenti, non è ancora detto.
+- Uso in sviluppo e addestramento (D14a): se gli esiti Fusion finissero nei dati di addestramento senza
+  etichetta, o fusi con OCC, il modello imparerebbe un riferimento non verificato al calibro. Per questo
+  l'etichetta propria e la separazione da OCC e 📐 sono obbligatorie (§5); va previsto nello schema L6
+  (WO-M8.1) un campo per la fonte di ogni esito.
+- In parallelo a M8 (D14c), WO-FUS.1 produce dati prima che esista lo schema L6: il formato provvisorio va
+  migrato, altrimenti restano due formati.
