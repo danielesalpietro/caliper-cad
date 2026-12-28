@@ -194,6 +194,7 @@ La sede doppia è voluta (D2, 20/12/2026): **fino a M7** report e logbook stanno
 | D5 | Etichette di fonte, anche retroattive | 20/12/2026 | idem |
 | D6 | Coda «Debito tecnico e rischi noti» in PR e issue di finding | 20/12/2026 | idem |
 | D13 | Lo stack CALIPER si testa su uno dei due nodi del POD AI (Z8 G4 con RTX PRO 4000, Z620 con RTX 5060 Ti 16 GB), in una finestra chiesta a `hpc`, che è responsabile del deploy di nuovi container e della contesa delle GPU e fornisce la configurazione dei nodi | 20/12/2026 | §5.1; nodo proposto da `hpc`: Z620, in attesa del GO dell'utente a `hpc` |
+| D14 | Fusion 360 come seconda fonte del collaudo virtuale, mai gate, soprattutto in sviluppo e addestramento per migliorare i risultati futuri (D14a); consenso a caricare sul cloud Autodesk gli STEP di CALIPER e, per WO-QRNG.1, quelli di Forge-QRNG (D14b); WO-FUS.1 in parallelo a M8, per scelta del Supervisor su delega dell'utente (D14c) | 27/12/2026 | `docs/proposta_d14_fusion360.md` §5 |
 
 Le scelte esplicite precedenti restano valide e tracciate nella loro sede: nessun controllo di accesso su
 `/api/generate` per accelerare (#35, 25/08/2026); dashboard mai gated da `PUBLIC_ACCESS` (`CLAUDE.md` §1).
@@ -208,4 +209,5 @@ Le scelte esplicite precedenti restano valide e tracciate nella loro sede: nessu
 | D10 | Controllo di accesso per `/api/generate` | rinviato per scelta esplicita | #35 |
 | D11 | Generalizzazione del dominio geometrico (un solo `operation.type`, preset `defined: false`) | review a 360° da fare con l'utente | #36 |
 | D12 | N casi storici da registrare nello schema L6 per chiudere M8 | da decidere con l'utente | #20 |
+
 Ogni decisione aperta avrà una issue con label `decisione-utente` (fase F4).
